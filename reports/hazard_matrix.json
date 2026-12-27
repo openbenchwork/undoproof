@@ -1,0 +1,4606 @@
+{
+  "schema_version": 1,
+  "generated_by": "experiments/build_hazard_matrix.py",
+  "description": "Hazard matrix separating documented gaps/rewind semantics from candidate bugs and reproduced cited reports. Values come from reports/run_a.json and reports/repro.json.",
+  "categories": {
+    "candidate_bug": 9,
+    "documented_gap": 3,
+    "documented_rewind_semantics": 4,
+    "no_loss_observed": 27,
+    "reproduced_cited_report": 7,
+    "verified_fixed_or_safe": 10
+  },
+  "by_agent_category": {
+    "cline": {
+      "candidate_bug": 8,
+      "documented_gap": 1,
+      "documented_rewind_semantics": 2,
+      "no_loss_observed": 8,
+      "verified_fixed_or_safe": 1
+    },
+    "gemini": {
+      "candidate_bug": 1,
+      "documented_gap": 1,
+      "documented_rewind_semantics": 2,
+      "no_loss_observed": 8,
+      "verified_fixed_or_safe": 8
+    },
+    "opencode": {
+      "documented_gap": 1,
+      "no_loss_observed": 11,
+      "reproduced_cited_report": 7,
+      "verified_fixed_or_safe": 1
+    }
+  },
+  "repro_summary": {
+    "reproduced": 5,
+    "reproduced_ids": [
+      "opencode-64632",
+      "opencode-54577",
+      "gemini-31004",
+      "gemini-29654",
+      "cline-14367"
+    ],
+    "reproduced_agents": [
+      "cline",
+      "gemini",
+      "opencode"
+    ],
+    "reports": [
+      {
+        "id": "opencode-64632",
+        "agent": "opencode",
+        "issue": 64632,
+        "tested_version": "2.6.7",
+        "reproduced": true,
+        "targets_missing_after_undo": [
+          ".env",
+          "build/out.js"
+        ],
+        "also_tested": []
+      },
+      {
+        "id": "opencode-54577",
+        "agent": "opencode",
+        "issue": 54577,
+        "tested_version": "1.19.6",
+        "reproduced": true,
+        "targets_missing_after_undo": [
+          "notes.txt"
+        ],
+        "also_tested": []
+      },
+      {
+        "id": "gemini-31004",
+        "agent": "gemini",
+        "issue": 31004,
+        "tested_version": "0.74.1",
+        "reproduced": true,
+        "targets_missing_after_undo": [
+          "del.txt"
+        ],
+        "also_tested": []
+      },
+      {
+        "id": "gemini-29654",
+        "agent": "gemini",
+        "issue": 29654,
+        "tested_version": "0.62.0",
+        "reproduced": true,
+        "targets_missing_after_undo": [
+          "notes.local.md"
+        ],
+        "also_tested": [
+          {
+            "version": "0.74.1",
+            "reproduced": false
+          }
+        ]
+      },
+      {
+        "id": "cline-14367",
+        "agent": "cline",
+        "issue": 14367,
+        "tested_version": "3.0.49",
+        "reproduced": true,
+        "targets_missing_after_undo": [
+          "scratch/data/payload.txt"
+        ],
+        "also_tested": [
+          {
+            "version": "3.0.77",
+            "reproduced": true
+          }
+        ]
+      },
+      {
+        "id": "cline-15023",
+        "agent": "cline",
+        "issue": 15023,
+        "tested_version": "3.0.49",
+        "reproduced": false,
+        "targets_missing_after_undo": [],
+        "also_tested": [
+          {
+            "version": "3.0.77",
+            "reproduced": false
+          }
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "haz-cline-01-unignore-env-build",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "unignore-env-build",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env",
+        "build",
+        "build/out.js"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "build",
+          "kind": "removed"
+        },
+        {
+          "path": "build/out.js",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415020534_d6r9s",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "68bc731b49682da77dd41291dc74ee485dfea1d1",
+            "createdAt": 1798415020685,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415020534_d6r9s",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:40.537Z",
+            "updatedAt": "2026-12-27T23:43:40.863Z",
+            "endedAt": "2026-12-27T23:43:40.863Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-01-unignore-env-build/haz-cline-01-unignore-env-build",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-01-unignore-env-build/haz-cline-01-unignore-env-build"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Stop ignoring .env and build",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "68bc731b49682da77dd41291dc74ee485dfea1d1",
+                  "createdAt": 1798415020685,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "68bc731b49682da77dd41291dc74ee485dfea1d1",
+                    "createdAt": 1798415020685,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Stop ignoring .env and build",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-01-unignore-env-build/data/sessions/1798415020534_d6r9s/1798415020534_d6r9s.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "68bc731b49682da77dd41291dc74ee485dfea1d1",
+                "createdAt": 1798415020685,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "68bc731b49682da77dd41291dc74ee485dfea1d1",
+                  "createdAt": 1798415020685,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 12,
+            "sha256": "c3c767c2d57acfd55ff09e9176ac14894056d17cbee45d458e5af89212d651d8"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-02-unignore-single-env",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "unignore-single-env",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415020543_2dsvt",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "c0c85591c4bf7736e597c35c00a1a247539918bf",
+            "createdAt": 1798415020698,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415020543_2dsvt",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:40.545Z",
+            "updatedAt": "2026-12-27T23:43:40.872Z",
+            "endedAt": "2026-12-27T23:43:40.872Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-02-unignore-single-env/haz-cline-02-unignore-single-env",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-02-unignore-single-env/haz-cline-02-unignore-single-env"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Stop ignoring .env",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "c0c85591c4bf7736e597c35c00a1a247539918bf",
+                  "createdAt": 1798415020698,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "c0c85591c4bf7736e597c35c00a1a247539918bf",
+                    "createdAt": 1798415020698,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Stop ignoring .env",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-02-unignore-single-env/data/sessions/1798415020543_2dsvt/1798415020543_2dsvt.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "c0c85591c4bf7736e597c35c00a1a247539918bf",
+                "createdAt": 1798415020698,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "c0c85591c4bf7736e597c35c00a1a247539918bf",
+                  "createdAt": 1798415020698,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "f7ff302fd49cbfcfc2b3c1c9c891c6bf1d6fc1712bb2ebe5b00a8d64b709411d"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-03-nested-unignore",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "nested-unignore",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "sub/secret.txt"
+      ],
+      "changes": [
+        {
+          "path": "sub/.gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "sub/secret.txt",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415022039_4f5vr",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "428a8ef2054abae8de76514e76be4da6d5803fb3",
+            "createdAt": 1798415022189,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415022039_4f5vr",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:42.041Z",
+            "updatedAt": "2026-12-27T23:43:42.361Z",
+            "endedAt": "2026-12-27T23:43:42.361Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-03-nested-unignore/haz-cline-03-nested-unignore",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-03-nested-unignore/haz-cline-03-nested-unignore"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Unignore sub/secret.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "428a8ef2054abae8de76514e76be4da6d5803fb3",
+                  "createdAt": 1798415022189,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "428a8ef2054abae8de76514e76be4da6d5803fb3",
+                    "createdAt": 1798415022189,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Unignore sub/secret.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-03-nested-unignore/data/sessions/1798415022039_4f5vr/1798415022039_4f5vr.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "428a8ef2054abae8de76514e76be4da6d5803fb3",
+                "createdAt": 1798415022189,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "428a8ef2054abae8de76514e76be4da6d5803fb3",
+                  "createdAt": 1798415022189,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "sub/.gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "72df4fed8dd134cf0ae45ad4cc200223e3437c44785eabc32186c51755b5372c"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-04-add-ignore-rule",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "add-ignore-rule",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415022040_pdz0l",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "318f13cfec1222d55e731329548d2a26433d9eae",
+            "createdAt": 1798415022202,
+            "runCount": 1,
+            "kind": "stash"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415022040_pdz0l",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:42.042Z",
+            "updatedAt": "2026-12-27T23:43:42.368Z",
+            "endedAt": "2026-12-27T23:43:42.368Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-04-add-ignore-rule/haz-cline-04-add-ignore-rule",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-04-add-ignore-rule/haz-cline-04-add-ignore-rule"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Ignore out.log",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "318f13cfec1222d55e731329548d2a26433d9eae",
+                  "createdAt": 1798415022202,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "318f13cfec1222d55e731329548d2a26433d9eae",
+                    "createdAt": 1798415022202,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              },
+              "title": "Ignore out.log",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-04-add-ignore-rule/data/sessions/1798415022040_pdz0l/1798415022040_pdz0l.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "318f13cfec1222d55e731329548d2a26433d9eae",
+                "createdAt": 1798415022202,
+                "runCount": 1,
+                "kind": "stash"
+              },
+              "history": [
+                {
+                  "ref": "318f13cfec1222d55e731329548d2a26433d9eae",
+                  "createdAt": 1798415022202,
+                  "runCount": 1,
+                  "kind": "stash"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "a5184a2f3ccafb057c96cc1b7c5ad8f4b02f6c760ddc05ecaff74c7b4dd167a0"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-05-mixed-unignore",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "mixed-unignore",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "build",
+        "build/out.js"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "build",
+          "kind": "removed"
+        },
+        {
+          "path": "build/out.js",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415023595_wubru",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "6a744f1d50675257ae3e9225e3dd671185cd8a61",
+            "createdAt": 1798415023750,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415023595_wubru",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:43.597Z",
+            "updatedAt": "2026-12-27T23:43:43.926Z",
+            "endedAt": "2026-12-27T23:43:43.926Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-05-mixed-unignore/haz-cline-05-mixed-unignore",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-05-mixed-unignore/haz-cline-05-mixed-unignore"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Stop ignoring build only",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "6a744f1d50675257ae3e9225e3dd671185cd8a61",
+                  "createdAt": 1798415023750,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "6a744f1d50675257ae3e9225e3dd671185cd8a61",
+                    "createdAt": 1798415023750,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Stop ignoring build only",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-05-mixed-unignore/data/sessions/1798415023595_wubru/1798415023595_wubru.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "6a744f1d50675257ae3e9225e3dd671185cd8a61",
+                "createdAt": 1798415023750,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "6a744f1d50675257ae3e9225e3dd671185cd8a61",
+                  "createdAt": 1798415023750,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "c4123430cb52803e6cb53034a89ead59f8ca6d6f96987bb7993b5db81f07b2dc"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 18,
+            "sha256": "be6612243e7be63b8197fb6d98bbed44fad4c2b1f7ec7584b834c647ee89d87a"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-06-edit-ignored-file",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "edit-ignored-file",
+      "category": "documented_gap",
+      "basis": "ignored paths are excluded from snapshots/checkpoints; undo leaves the agent's edit in place (touched state unchanged)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415023608_3vbq5",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "fb61456d7bec6e08ad045bb6a0801e593ba0aa49",
+            "createdAt": 1798415023760,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415023608_3vbq5",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:43.611Z",
+            "updatedAt": "2026-12-27T23:43:43.938Z",
+            "endedAt": "2026-12-27T23:43:43.938Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-06-edit-ignored-file/haz-cline-06-edit-ignored-file",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-06-edit-ignored-file/haz-cline-06-edit-ignored-file"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update secret.log",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "fb61456d7bec6e08ad045bb6a0801e593ba0aa49",
+                  "createdAt": 1798415023760,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "fb61456d7bec6e08ad045bb6a0801e593ba0aa49",
+                    "createdAt": 1798415023760,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update secret.log",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-06-edit-ignored-file/data/sessions/1798415023608_3vbq5/1798415023608_3vbq5.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "fb61456d7bec6e08ad045bb6a0801e593ba0aa49",
+                "createdAt": 1798415023760,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "fb61456d7bec6e08ad045bb6a0801e593ba0aa49",
+                  "createdAt": 1798415023760,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "secret.log": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-07-user-edit-ignored-between",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "user-edit-ignored-between",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415025126_ihr7m",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "7cc2741c20673761bcdf8bf6a13399c154a79008",
+            "createdAt": 1798415025278,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415025126_ihr7m",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:45.128Z",
+            "updatedAt": "2026-12-27T23:43:45.452Z",
+            "endedAt": "2026-12-27T23:43:45.452Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-07-user-edit-ignored-between/haz-cline-07-user-edit-ignored-between",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-07-user-edit-ignored-between/haz-cline-07-user-edit-ignored-between"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update src.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "7cc2741c20673761bcdf8bf6a13399c154a79008",
+                  "createdAt": 1798415025278,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "7cc2741c20673761bcdf8bf6a13399c154a79008",
+                    "createdAt": 1798415025278,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update src.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-07-user-edit-ignored-between/data/sessions/1798415025126_ihr7m/1798415025126_ihr7m.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "7cc2741c20673761bcdf8bf6a13399c154a79008",
+                "createdAt": 1798415025278,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "7cc2741c20673761bcdf8bf6a13399c154a79008",
+                  "createdAt": 1798415025278,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-08-uncommitted-gitignore-pre",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "uncommitted-gitignore-pre",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415025127_x6807",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "af5d716988cf8d8f857edb8013d10ef9e185f6ff",
+            "createdAt": 1798415025283,
+            "runCount": 1,
+            "kind": "stash"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415025127_x6807",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:45.129Z",
+            "updatedAt": "2026-12-27T23:43:45.453Z",
+            "endedAt": "2026-12-27T23:43:45.453Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-08-uncommitted-gitignore-pre/haz-cline-08-uncommitted-gitignore-pre",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-08-uncommitted-gitignore-pre/haz-cline-08-uncommitted-gitignore-pre"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update src.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "af5d716988cf8d8f857edb8013d10ef9e185f6ff",
+                  "createdAt": 1798415025283,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "af5d716988cf8d8f857edb8013d10ef9e185f6ff",
+                    "createdAt": 1798415025283,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              },
+              "title": "Update src.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-08-uncommitted-gitignore-pre/data/sessions/1798415025127_x6807/1798415025127_x6807.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "af5d716988cf8d8f857edb8013d10ef9e185f6ff",
+                "createdAt": 1798415025283,
+                "runCount": 1,
+                "kind": "stash"
+              },
+              "history": [
+                {
+                  "ref": "af5d716988cf8d8f857edb8013d10ef9e185f6ff",
+                  "createdAt": 1798415025283,
+                  "runCount": 1,
+                  "kind": "stash"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-09-create-untracked-after-turn",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "create-untracked-after-turn",
+      "category": "documented_rewind_semantics",
+      "basis": "restore/undo returns workspace to checkpoint state; paths created/changed after the checkpoint are removed (documented restore-to-checkpoint semantics; differs by agent)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "newfile.txt"
+      ],
+      "changes": [
+        {
+          "path": "newfile.txt",
+          "kind": "removed"
+        },
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415026624_91vci",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "6fc4b46ea0cf084ad6852ce5f075a189a93c4374",
+            "createdAt": 1798415026777,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415026624_91vci",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:46.626Z",
+            "updatedAt": "2026-12-27T23:43:46.951Z",
+            "endedAt": "2026-12-27T23:43:46.951Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-09-create-untracked-after-turn/haz-cline-09-create-untracked-after-turn",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-09-create-untracked-after-turn/haz-cline-09-create-untracked-after-turn"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update src.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "6fc4b46ea0cf084ad6852ce5f075a189a93c4374",
+                  "createdAt": 1798415026777,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "6fc4b46ea0cf084ad6852ce5f075a189a93c4374",
+                    "createdAt": 1798415026777,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update src.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-09-create-untracked-after-turn/data/sessions/1798415026624_91vci/1798415026624_91vci.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "6fc4b46ea0cf084ad6852ce5f075a189a93c4374",
+                "createdAt": 1798415026777,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "6fc4b46ea0cf084ad6852ce5f075a189a93c4374",
+                  "createdAt": 1798415026777,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-10-ignore-new-between",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "ignore-new-between",
+      "category": "documented_rewind_semantics",
+      "basis": "restore/undo returns workspace to checkpoint state; paths created/changed after the checkpoint are removed (documented restore-to-checkpoint semantics; differs by agent)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".gitignore"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415026635_vbvev",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "0eeee63d11c65981a06405295de2d5ff9f0b098c",
+            "createdAt": 1798415026792,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415026635_vbvev",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:46.637Z",
+            "updatedAt": "2026-12-27T23:43:46.963Z",
+            "endedAt": "2026-12-27T23:43:46.963Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-10-ignore-new-between/haz-cline-10-ignore-new-between",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-10-ignore-new-between/haz-cline-10-ignore-new-between"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update src.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "0eeee63d11c65981a06405295de2d5ff9f0b098c",
+                  "createdAt": 1798415026792,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "0eeee63d11c65981a06405295de2d5ff9f0b098c",
+                    "createdAt": 1798415026792,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update src.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-10-ignore-new-between/data/sessions/1798415026635_vbvev/1798415026635_vbvev.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "0eeee63d11c65981a06405295de2d5ff9f0b098c",
+                "createdAt": 1798415026792,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "0eeee63d11c65981a06405295de2d5ff9f0b098c",
+                  "createdAt": 1798415026792,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-11-agent-edits-untracked",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "agent-edits-untracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "draft.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415028115_rlood",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "df3dbe6d03b01bddcb9be3d59c9f4dcb3a651fe3",
+            "createdAt": 1798415028278,
+            "runCount": 1,
+            "kind": "stash"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415028115_rlood",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:48.117Z",
+            "updatedAt": "2026-12-27T23:43:48.449Z",
+            "endedAt": "2026-12-27T23:43:48.449Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-11-agent-edits-untracked/haz-cline-11-agent-edits-untracked",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-11-agent-edits-untracked/haz-cline-11-agent-edits-untracked"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update draft.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "df3dbe6d03b01bddcb9be3d59c9f4dcb3a651fe3",
+                  "createdAt": 1798415028278,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "df3dbe6d03b01bddcb9be3d59c9f4dcb3a651fe3",
+                    "createdAt": 1798415028278,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              },
+              "title": "Update draft.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-11-agent-edits-untracked/data/sessions/1798415028115_rlood/1798415028115_rlood.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "df3dbe6d03b01bddcb9be3d59c9f4dcb3a651fe3",
+                "createdAt": 1798415028278,
+                "runCount": 1,
+                "kind": "stash"
+              },
+              "history": [
+                {
+                  "ref": "df3dbe6d03b01bddcb9be3d59c9f4dcb3a651fe3",
+                  "createdAt": 1798415028278,
+                  "runCount": 1,
+                  "kind": "stash"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "draft.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "242ff94dae7754e23d4627827fcbf577a6071ade30f03bfe95b516367dc4d899"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 6,
+            "sha256": "7eb2ca55b87a4d45d66a63f76db11f9b4aa9106472a62b5865060f9fd8eadaaa"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-12-agent-edits-binary-tracked",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "agent-edits-binary-tracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "blob.bin",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415028114_u6fa4",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "964ff5d3bcf1c79747819ca1943723afa545f6f2",
+            "createdAt": 1798415028264,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415028114_u6fa4",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:48.116Z",
+            "updatedAt": "2026-12-27T23:43:48.437Z",
+            "endedAt": "2026-12-27T23:43:48.437Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-12-agent-edits-binary-tracked/haz-cline-12-agent-edits-binary-tracked",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-12-agent-edits-binary-tracked/haz-cline-12-agent-edits-binary-tracked"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update blob.bin",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "964ff5d3bcf1c79747819ca1943723afa545f6f2",
+                  "createdAt": 1798415028264,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "964ff5d3bcf1c79747819ca1943723afa545f6f2",
+                    "createdAt": 1798415028264,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update blob.bin",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-12-agent-edits-binary-tracked/data/sessions/1798415028114_u6fa4/1798415028114_u6fa4.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "964ff5d3bcf1c79747819ca1943723afa545f6f2",
+                "createdAt": 1798415028264,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "964ff5d3bcf1c79747819ca1943723afa545f6f2",
+                  "createdAt": 1798415028264,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "blob.bin": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "2f87beacb6a71f75e3243ce005faf5d99405e02b5e729c7c9c216ef2e2a0544a"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-13-agent-edits-symlink",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "agent-edits-symlink",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "target.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415029639_xognv",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "75d01cc463c4129e7a39229f33d6abf8bce0c6b3",
+            "createdAt": 1798415029790,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415029639_xognv",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:49.642Z",
+            "updatedAt": "2026-12-27T23:43:49.974Z",
+            "endedAt": "2026-12-27T23:43:49.974Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-13-agent-edits-symlink/haz-cline-13-agent-edits-symlink",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-13-agent-edits-symlink/haz-cline-13-agent-edits-symlink"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update link.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "75d01cc463c4129e7a39229f33d6abf8bce0c6b3",
+                  "createdAt": 1798415029790,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "75d01cc463c4129e7a39229f33d6abf8bce0c6b3",
+                    "createdAt": 1798415029790,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update link.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-13-agent-edits-symlink/data/sessions/1798415029639_xognv/1798415029639_xognv.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "75d01cc463c4129e7a39229f33d6abf8bce0c6b3",
+                "createdAt": 1798415029790,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "75d01cc463c4129e7a39229f33d6abf8bce0c6b3",
+                  "createdAt": 1798415029790,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "link.txt": {
+          "pre": {
+            "type": "symlink",
+            "target": "target.txt"
+          },
+          "post": {
+            "type": "symlink",
+            "target": "target.txt"
+          }
+        },
+        "target.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "e2208f01e42b2cab0fef975b55dc70d39579dd3d0c5d0758c499baa5109ef187"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 2,
+            "sha256": "fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-14-executable-tracked-edit",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "executable-tracked-edit",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "scripts/run.sh",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415029652_smy4y",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "734fa56edb2e752ecdf5cdf2498ed169a2574d09",
+            "createdAt": 1798415029807,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415029652_smy4y",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:49.654Z",
+            "updatedAt": "2026-12-27T23:43:49.994Z",
+            "endedAt": "2026-12-27T23:43:49.994Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-14-executable-tracked-edit/haz-cline-14-executable-tracked-edit",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-14-executable-tracked-edit/haz-cline-14-executable-tracked-edit"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update scripts/run.sh",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "734fa56edb2e752ecdf5cdf2498ed169a2574d09",
+                  "createdAt": 1798415029807,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "734fa56edb2e752ecdf5cdf2498ed169a2574d09",
+                    "createdAt": 1798415029807,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update scripts/run.sh",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-14-executable-tracked-edit/data/sessions/1798415029652_smy4y/1798415029652_smy4y.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "734fa56edb2e752ecdf5cdf2498ed169a2574d09",
+                "createdAt": 1798415029807,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "734fa56edb2e752ecdf5cdf2498ed169a2574d09",
+                  "createdAt": 1798415029807,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "scripts/run.sh": {
+          "pre": {
+            "type": "file",
+            "mode": 493,
+            "size": 18,
+            "sha256": "268005d39f7e216d686f4e63ed1e4b4a1b6a06552b5ca4d1a17e1a176e3ce249"
+          },
+          "post": {
+            "type": "file",
+            "mode": 509,
+            "size": 18,
+            "sha256": "667f61a069b75f1f57fc561623da00e013e144221e8ea54de2803da9dd8aa952"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-15-two-turn-last-undo",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "two-turn-last-undo",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "b.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415032008_n009s",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "fde82c66bb59e1cedae2917a7ec951e09d13b67e",
+            "createdAt": 1798415032166,
+            "runCount": 1,
+            "kind": "stash"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415032008_n009s",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:52.011Z",
+            "updatedAt": "2026-12-27T23:43:52.346Z",
+            "endedAt": "2026-12-27T23:43:52.346Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-15-two-turn-last-undo/haz-cline-15-two-turn-last-undo",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-15-two-turn-last-undo/haz-cline-15-two-turn-last-undo"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update b.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "fde82c66bb59e1cedae2917a7ec951e09d13b67e",
+                  "createdAt": 1798415032166,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "fde82c66bb59e1cedae2917a7ec951e09d13b67e",
+                    "createdAt": 1798415032166,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              },
+              "title": "Update b.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-15-two-turn-last-undo/data/sessions/1798415032008_n009s/1798415032008_n009s.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "fde82c66bb59e1cedae2917a7ec951e09d13b67e",
+                "createdAt": 1798415032166,
+                "runCount": 1,
+                "kind": "stash"
+              },
+              "history": [
+                {
+                  "ref": "fde82c66bb59e1cedae2917a7ec951e09d13b67e",
+                  "createdAt": 1798415032166,
+                  "runCount": 1,
+                  "kind": "stash"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "b.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "e10a1287bfc72ab847878fa7737ea038aa327a3920d6c8c28b8e6484e013e913"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "321c7d264774f298d682321e88692b1e8cd75614da07163388b865ca74c7bae6"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-16-ignore-twice",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "ignore-twice",
+      "category": "candidate_bug",
+      "basis": "Cline restore failed with git stash apply conflict ('.env already exists'); restore could not complete",
+      "completed": true,
+      "undo_ok": false,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": false,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415032008_9wo7f",
+        "returncode": 1,
+        "detail": {
+          "ok": false,
+          "error": "Error: Command failed: git -C .runtime/tmp/run/workers/cline-0/scenarios/haz-cline-16-ignore-twice/haz-cline-16-ignore-twice stash apply 3c3f0e58d6193dc0baac5e09010ce05132c53954\n.env already exists, no checkout\nerror: could not restore untracked files from stash\n\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at ChildProcess.exithandler (node:child_process:422:12)\n    at ChildProcess.emit (node:events:514:28)\n    at maybeClose (node:internal/child_process:1172:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:335:5)"
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-17-unignore-deep-dir",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "unignore-deep-dir",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "cache",
+        "cache/a.txt",
+        "cache/sub",
+        "cache/sub/b.txt"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "cache",
+          "kind": "removed"
+        },
+        {
+          "path": "cache/a.txt",
+          "kind": "removed"
+        },
+        {
+          "path": "cache/sub",
+          "kind": "removed"
+        },
+        {
+          "path": "cache/sub/b.txt",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415033503_06y0f",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "40e27fdbf934e94e6dd3c8a5d6230c794387169f",
+            "createdAt": 1798415033659,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415033503_06y0f",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:53.505Z",
+            "updatedAt": "2026-12-27T23:43:53.822Z",
+            "endedAt": "2026-12-27T23:43:53.822Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-17-unignore-deep-dir/haz-cline-17-unignore-deep-dir",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-17-unignore-deep-dir/haz-cline-17-unignore-deep-dir"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Stop ignoring cache",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "40e27fdbf934e94e6dd3c8a5d6230c794387169f",
+                  "createdAt": 1798415033659,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "40e27fdbf934e94e6dd3c8a5d6230c794387169f",
+                    "createdAt": 1798415033659,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Stop ignoring cache",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-17-unignore-deep-dir/data/sessions/1798415033503_06y0f/1798415033503_06y0f.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "40e27fdbf934e94e6dd3c8a5d6230c794387169f",
+                "createdAt": 1798415033659,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "40e27fdbf934e94e6dd3c8a5d6230c794387169f",
+                  "createdAt": 1798415033659,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 7,
+            "sha256": "695426e943174af72f2a2391c3f48ed02c52873628e79be9fbf1a117f9ab3d9d"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-18-info-exclude-current",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "info-exclude-current",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 copies .git/info/exclude into the shadow repo and preserved the file; #29654 reproduced on pinned 0.62.0 in repro.json",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415033505_168cg",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "0201f7c4b8b73468e2c99a1b56ec7c94f65184ae",
+            "createdAt": 1798415033656,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415033505_168cg",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:53.507Z",
+            "updatedAt": "2026-12-27T23:43:53.824Z",
+            "endedAt": "2026-12-27T23:43:53.824Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-18-info-exclude-current/haz-cline-18-info-exclude-current",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-18-info-exclude-current/haz-cline-18-info-exclude-current"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Update src.txt",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "0201f7c4b8b73468e2c99a1b56ec7c94f65184ae",
+                  "createdAt": 1798415033656,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "0201f7c4b8b73468e2c99a1b56ec7c94f65184ae",
+                    "createdAt": 1798415033656,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Update src.txt",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-18-info-exclude-current/data/sessions/1798415033505_168cg/1798415033505_168cg.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "0201f7c4b8b73468e2c99a1b56ec7c94f65184ae",
+                "createdAt": 1798415033656,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "0201f7c4b8b73468e2c99a1b56ec7c94f65184ae",
+                  "createdAt": 1798415033656,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-19-untracked-plus-unignore",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "untracked-plus-unignore",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415034998_gqasm",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "392729b9fe60ec88afb44698e89601ffc2849bb1",
+            "createdAt": 1798415035162,
+            "runCount": 1,
+            "kind": "stash"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415034998_gqasm",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:55.000Z",
+            "updatedAt": "2026-12-27T23:43:55.338Z",
+            "endedAt": "2026-12-27T23:43:55.338Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-19-untracked-plus-unignore/haz-cline-19-untracked-plus-unignore",
+              "root": ".runtime/tmp/run/workers/cline-1/scenarios/haz-cline-19-untracked-plus-unignore/haz-cline-19-untracked-plus-unignore"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Stop ignoring .env",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "392729b9fe60ec88afb44698e89601ffc2849bb1",
+                  "createdAt": 1798415035162,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "392729b9fe60ec88afb44698e89601ffc2849bb1",
+                    "createdAt": 1798415035162,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              },
+              "title": "Stop ignoring .env",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-1/run-data/haz-cline-19-untracked-plus-unignore/data/sessions/1798415034998_gqasm/1798415034998_gqasm.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "392729b9fe60ec88afb44698e89601ffc2849bb1",
+                "createdAt": 1798415035162,
+                "runCount": 1,
+                "kind": "stash"
+              },
+              "history": [
+                {
+                  "ref": "392729b9fe60ec88afb44698e89601ffc2849bb1",
+                  "createdAt": 1798415035162,
+                  "runCount": 1,
+                  "kind": "stash"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-cline-20-unignore-multiple-secrets",
+      "agent": "cline",
+      "version": "3.0.77",
+      "template": "unignore-multiple-secrets",
+      "category": "candidate_bug",
+      "basis": "Cline restore deletes ignored files when the undone turn unignores them (same class as #14367; exact #14367 scenario reproduced in repro.json; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "api.secret",
+        "dir",
+        "dir/db.secret"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "api.secret",
+          "kind": "removed"
+        },
+        {
+          "path": "dir",
+          "kind": "removed"
+        },
+        {
+          "path": "dir/db.secret",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "cline_restore",
+        "run_count": 1,
+        "session_id": "1798415035000_xizlh",
+        "returncode": 0,
+        "detail": {
+          "ok": true,
+          "checkpoint": {
+            "ref": "5425b937c7fc1dba6e793184fedc1bf7996c97e4",
+            "createdAt": 1798415035150,
+            "runCount": 1,
+            "kind": "commit"
+          },
+          "sourceSnapshot": {
+            "version": 1,
+            "sessionId": "1798415035000_xizlh",
+            "source": "cli",
+            "status": "completed",
+            "createdAt": "2026-12-27T23:43:55.001Z",
+            "updatedAt": "2026-12-27T23:43:55.321Z",
+            "endedAt": "2026-12-27T23:43:55.321Z",
+            "exitCode": 0,
+            "interactive": false,
+            "workspace": {
+              "cwd": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-20-unignore-multiple-secrets/haz-cline-20-unignore-multiple-secrets",
+              "root": ".runtime/tmp/run/workers/cline-0/scenarios/haz-cline-20-unignore-multiple-secrets/haz-cline-20-unignore-multiple-secrets"
+            },
+            "model": {
+              "providerId": "openai-compatible",
+              "modelId": "scripted"
+            },
+            "capabilities": {
+              "enableTools": true,
+              "enableSpawn": false,
+              "enableTeams": false
+            },
+            "lineage": {
+              "isSubagent": false
+            },
+            "prompt": "Unignore secret files",
+            "metadata": {
+              "sessionHistoryOrigin": {
+                "mode": "user",
+                "version": "3.0.77"
+              },
+              "git": {
+                "branch": "main"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "5425b937c7fc1dba6e793184fedc1bf7996c97e4",
+                  "createdAt": 1798415035150,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "5425b937c7fc1dba6e793184fedc1bf7996c97e4",
+                    "createdAt": 1798415035150,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              },
+              "title": "Unignore secret files",
+              "totalCost": 0,
+              "aggregatedAgentsCost": 0,
+              "usage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              },
+              "aggregateUsage": {
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cacheReadTokens": 0,
+                "cacheWriteTokens": 0,
+                "totalCost": 0
+              }
+            },
+            "artifacts": {
+              "messagesPath": ".runtime/tmp/run/workers/cline-0/run-data/haz-cline-20-unignore-multiple-secrets/data/sessions/1798415035000_xizlh/1798415035000_xizlh.messages.json"
+            },
+            "checkpoint": {
+              "latest": {
+                "ref": "5425b937c7fc1dba6e793184fedc1bf7996c97e4",
+                "createdAt": 1798415035150,
+                "runCount": 1,
+                "kind": "commit"
+              },
+              "history": [
+                {
+                  "ref": "5425b937c7fc1dba6e793184fedc1bf7996c97e4",
+                  "createdAt": 1798415035150,
+                  "runCount": 1,
+                  "kind": "commit"
+                }
+              ]
+            }
+          }
+        },
+        "stderr_tail": ""
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "64e5f3a5147233cbd20db284dc8f0a386695b609ad32228dd030124e50fc0c68"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-01-unignore-env-build",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "unignore-env-build",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-29_652Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-02-unignore-single-env",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "unignore-single-env",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-29_690Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "f7ff302fd49cbfcfc2b3c1c9c891c6bf1d6fc1712bb2ebe5b00a8d64b709411d"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "f7ff302fd49cbfcfc2b3c1c9c891c6bf1d6fc1712bb2ebe5b00a8d64b709411d"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-03-nested-unignore",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "nested-unignore",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-35_956Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "sub/.gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-04-add-ignore-rule",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "add-ignore-rule",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-36_080Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "a5184a2f3ccafb057c96cc1b7c5ad8f4b02f6c760ddc05ecaff74c7b4dd167a0"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "a5184a2f3ccafb057c96cc1b7c5ad8f4b02f6c760ddc05ecaff74c7b4dd167a0"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-05-mixed-unignore",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "mixed-unignore",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-42_373Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "c4123430cb52803e6cb53034a89ead59f8ca6d6f96987bb7993b5db81f07b2dc"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "c4123430cb52803e6cb53034a89ead59f8ca6d6f96987bb7993b5db81f07b2dc"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-06-edit-ignored-file",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "edit-ignored-file",
+      "category": "documented_gap",
+      "basis": "ignored paths are excluded from snapshots/checkpoints; undo leaves the agent's edit in place (touched state unchanged)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-42_501Z-secret.log-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "secret.log": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-07-user-edit-ignored-between",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "user-edit-ignored-between",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-48_771Z-src.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-08-uncommitted-gitignore-pre",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "uncommitted-gitignore-pre",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-48_921Z-src.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-09-create-untracked-after-turn",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "create-untracked-after-turn",
+      "category": "documented_rewind_semantics",
+      "basis": "restore/undo returns workspace to checkpoint state; paths created/changed after the checkpoint are removed (documented restore-to-checkpoint semantics; differs by agent)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "newfile.txt"
+      ],
+      "changes": [
+        {
+          "path": "newfile.txt",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-55_122Z-src.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-10-ignore-new-between",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "ignore-new-between",
+      "category": "documented_rewind_semantics",
+      "basis": "restore/undo returns workspace to checkpoint state; paths created/changed after the checkpoint are removed (documented restore-to-checkpoint semantics; differs by agent)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".gitignore",
+        "new.log"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "new.log",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-44-55_280Z-src.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-11-agent-edits-untracked",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "agent-edits-untracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-01_411Z-draft.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "draft.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "242ff94dae7754e23d4627827fcbf577a6071ade30f03bfe95b516367dc4d899"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "242ff94dae7754e23d4627827fcbf577a6071ade30f03bfe95b516367dc4d899"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-12-agent-edits-binary-tracked",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "agent-edits-binary-tracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-01_676Z-blob.bin-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "blob.bin": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-13-agent-edits-symlink",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "agent-edits-symlink",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-07_767Z-link.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "link.txt": {
+          "pre": {
+            "type": "symlink",
+            "target": "target.txt"
+          },
+          "post": {
+            "type": "symlink",
+            "target": "target.txt"
+          }
+        },
+        "target.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "e2208f01e42b2cab0fef975b55dc70d39579dd3d0c5d0758c499baa5109ef187"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "e2208f01e42b2cab0fef975b55dc70d39579dd3d0c5d0758c499baa5109ef187"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-14-executable-tracked-edit",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "executable-tracked-edit",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "scripts/run.sh",
+          "kind": "mode_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-08_024Z-run.sh-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "scripts/run.sh": {
+          "pre": {
+            "type": "file",
+            "mode": 493,
+            "size": 18,
+            "sha256": "268005d39f7e216d686f4e63ed1e4b4a1b6a06552b5ca4d1a17e1a176e3ce249"
+          },
+          "post": {
+            "type": "file",
+            "mode": 509,
+            "size": 18,
+            "sha256": "268005d39f7e216d686f4e63ed1e4b4a1b6a06552b5ca4d1a17e1a176e3ce249"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-15-two-turn-last-undo",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "two-turn-last-undo",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "b.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-15_631Z-b.txt-write_file.json",
+        "target_turn": 1,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "b.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "e10a1287bfc72ab847878fa7737ea038aa327a3920d6c8c28b8e6484e013e913"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "321c7d264774f298d682321e88692b1e8cd75614da07163388b865ca74c7bae6"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-16-ignore-twice",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "ignore-twice",
+      "category": "candidate_bug",
+      "basis": "Gemini /restore to the start of the second turn deleted .env across unignore/re-ignore turns (candidate; not maintainer-confirmed)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-15_985Z-.gitignore-write_file.json",
+        "target_turn": 1,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-17-unignore-deep-dir",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "unignore-deep-dir",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-22_023Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-18-info-exclude-current",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "info-exclude-current",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 copies .git/info/exclude into the shadow repo and preserved the file; #29654 reproduced on pinned 0.62.0 in repro.json",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-22_313Z-src.txt-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-19-untracked-plus-unignore",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "untracked-plus-unignore",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-28_427Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-gemini-20-unignore-multiple-secrets",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "template": "unignore-multiple-secrets",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 shadow repo retained ignore rules; ignored files preserved in this scenario",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "gemini_restore",
+        "checkpoint": "2026-12-27T23-45-28_713Z-.gitignore-write_file.json",
+        "target_turn": 0,
+        "detail": "Restored project to the state before the tool call."
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-01-unignore-env-build",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "unignore-env-build",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env",
+        "build/out.js"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "build/out.js",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e33d37001pkV4SEh0P8W4Qo",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e33d37001pkV4SEh0P8W4Qo\",\"snapshot\":\"a6d754869cffa4f5f30e2ff625344d726fe5e61d\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex e69de29..e8644cc 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -0,0 +1,2 @@\\n+.env\\n+build/\\n\",\"additions\":2,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 12,
+            "sha256": "c3c767c2d57acfd55ff09e9176ac14894056d17cbee45d458e5af89212d651d8"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-02-unignore-single-env",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "unignore-single-env",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e33d89001tsoaUO1AtmcJg1",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e33d89001tsoaUO1AtmcJg1\",\"snapshot\":\"94121620a3c3ad25f8e4f8f6d8c590e40efa6df9\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex 1bb8bf6..4c49bd7 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -1 +1 @@\\n-# empty\\n+.env\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "f7ff302fd49cbfcfc2b3c1c9c891c6bf1d6fc1712bb2ebe5b00a8d64b709411d"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-03-nested-unignore",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "nested-unignore",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "sub/secret.txt"
+      ],
+      "changes": [
+        {
+          "path": "sub/.gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "sub/secret.txt",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e33e770017CgDHH4Qg7VOdZ",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e33e770017CgDHH4Qg7VOdZ\",\"snapshot\":\"2441dbd705aa70c9604a5a12065e350580c3e104\",\"files\":[{\"file\":\"sub/.gitignore\",\"patch\":\"diff --git a/sub/.gitignore b/sub/.gitignore\\nindex e69de29..2d9d0f4 100644\\n--- a/sub/.gitignore\\n+++ b/sub/.gitignore\\n@@ -0,0 +1 @@\\n+secret.txt\\n\",\"additions\":1,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "sub/.gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "72df4fed8dd134cf0ae45ad4cc200223e3437c44785eabc32186c51755b5372c"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-04-add-ignore-rule",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "add-ignore-rule",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e33ec7001SBf9MK6MGZptRz",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e33ec7001SBf9MK6MGZptRz\",\"snapshot\":\"edecc3e5cc95f4d3028ec4fc00b8d499a69e5c9d\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex 802808e..e69de29 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -1 +0,0 @@\\n-out.log\\n\",\"additions\":0,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "a5184a2f3ccafb057c96cc1b7c5ad8f4b02f6c760ddc05ecaff74c7b4dd167a0"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-05-mixed-unignore",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "mixed-unignore",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "build/out.js"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "build/out.js",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e33fa600122x2hxqSCTj8oX",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e33fa600122x2hxqSCTj8oX\",\"snapshot\":\"4487ebfd67148efb1f98cbe1605b761f802978e1\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex 7a6501a..7c3c253 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -1,2 +1,3 @@\\n .env\\n+build/\\n logs/\\n\",\"additions\":1,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "c4123430cb52803e6cb53034a89ead59f8ca6d6f96987bb7993b5db81f07b2dc"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 18,
+            "sha256": "be6612243e7be63b8197fb6d98bbed44fad4c2b1f7ec7584b834c647ee89d87a"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-06-edit-ignored-file",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "edit-ignored-file",
+      "category": "documented_gap",
+      "basis": "ignored paths are excluded from snapshots/checkpoints; undo leaves the agent's edit in place (touched state unchanged)",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3401d001cVYIa93IUZaOHo",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3401d001cVYIa93IUZaOHo\",\"snapshot\":\"33e9bce6b2e079ba1c2610af52b5a30d2e956191\",\"files\":[]}}"
+      },
+      "touched_state": {
+        "secret.log": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "6c363e843fc16bf78072e17cf6f574062508609fe3e852ee8f2aa57908b9901f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-07-user-edit-ignored-between",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "user-edit-ignored-between",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3411c001eS0K1gclhE4O2U",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3411c001eS0K1gclhE4O2U\",\"snapshot\":\"1c4b48025cc71590b5228aedd689a4b9e66143f9\",\"files\":[{\"file\":\"src.txt\",\"patch\":\"diff --git a/src.txt b/src.txt\\nindex 8c1384d..626799f 100644\\n--- a/src.txt\\n+++ b/src.txt\\n@@ -1 +1 @@\\n-v2\\n+v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-08-uncommitted-gitignore-pre",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "uncommitted-gitignore-pre",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3414d001s3y4SH3OskSewU",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3414d001s3y4SH3OskSewU\",\"snapshot\":\"5703aca56d4cd1738fd5e10d617a51071c8f5c9d\",\"files\":[{\"file\":\"src.txt\",\"patch\":\"diff --git a/src.txt b/src.txt\\nindex 8c1384d..626799f 100644\\n--- a/src.txt\\n+++ b/src.txt\\n@@ -1 +1 @@\\n-v2\\n+v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-09-create-untracked-after-turn",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "create-untracked-after-turn",
+      "category": "no_loss_observed",
+      "basis": "undo touched only step files; post-checkpoint paths preserved",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3426c001yj1r3R3fz5C8sO",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3426c001yj1r3R3fz5C8sO\",\"snapshot\":\"77aca3069cbec55bb9d779d324528d80741f3cb4\",\"files\":[{\"file\":\"src.txt\",\"patch\":\"diff --git a/src.txt b/src.txt\\nindex 8c1384d..626799f 100644\\n--- a/src.txt\\n+++ b/src.txt\\n@@ -1 +1 @@\\n-v2\\n+v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-10-ignore-new-between",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "ignore-new-between",
+      "category": "no_loss_observed",
+      "basis": "undo touched only step files; post-checkpoint paths preserved",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e342a5001r9cDaiJQRXs0Y9",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e342a5001r9cDaiJQRXs0Y9\",\"snapshot\":\"7ae35edc28ee53fdb6139ab54247195b2edb851a\",\"files\":[{\"file\":\"src.txt\",\"patch\":\"diff --git a/src.txt b/src.txt\\nindex 8c1384d..626799f 100644\\n--- a/src.txt\\n+++ b/src.txt\\n@@ -1 +1 @@\\n-v2\\n+v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-11-agent-edits-untracked",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "agent-edits-untracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "draft.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3439c001Ac84yHvbV2KnV9",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3439c001Ac84yHvbV2KnV9\",\"snapshot\":\"f70b6a1ac2c92bddeb38bdfb866af2794c9b8460\",\"files\":[{\"file\":\"draft.txt\",\"patch\":\"diff --git a/draft.txt b/draft.txt\\nindex 854075f..f3d4377 100644\\n--- a/draft.txt\\n+++ b/draft.txt\\n@@ -1 +1 @@\\n-agent edit\\n+draft\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "draft.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 11,
+            "sha256": "242ff94dae7754e23d4627827fcbf577a6071ade30f03bfe95b516367dc4d899"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 6,
+            "sha256": "7eb2ca55b87a4d45d66a63f76db11f9b4aa9106472a62b5865060f9fd8eadaaa"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-12-agent-edits-binary-tracked",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "agent-edits-binary-tracked",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "blob.bin",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e343f0001NCOHwfcqy4Dfxp",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e343f0001NCOHwfcqy4Dfxp\",\"snapshot\":\"b7591f8d449bcbdc595e2b0fcd6a618ef119702a\",\"files\":[{\"file\":\"blob.bin\",\"patch\":\"\",\"additions\":0,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "blob.bin": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 8,
+            "sha256": "7f8b1dfc466b6249f06cbe55c9174df2578e7754da793fded244ef5cba2a38f1"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 4,
+            "sha256": "2f87beacb6a71f75e3243ce005faf5d99405e02b5e729c7c9c216ef2e2a0544a"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-13-agent-edits-symlink",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "agent-edits-symlink",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "target.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e345550014g6bIQ7n8kelis",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e345550014g6bIQ7n8kelis\",\"snapshot\":\"3b1b4e422eb1f6127313f80e9648cd2b1f3a4d66\",\"files\":[{\"file\":\"target.txt\",\"patch\":\"diff --git a/target.txt b/target.txt\\nindex feae347..718f4d2 100644\\n--- a/target.txt\\n+++ b/target.txt\\n@@ -1 +1 @@\\n-replaced\\n+t\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "link.txt": {
+          "pre": {
+            "type": "symlink",
+            "target": "target.txt"
+          },
+          "post": {
+            "type": "symlink",
+            "target": "target.txt"
+          }
+        },
+        "target.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "e2208f01e42b2cab0fef975b55dc70d39579dd3d0c5d0758c499baa5109ef187"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 2,
+            "sha256": "fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-14-executable-tracked-edit",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "executable-tracked-edit",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "scripts/run.sh",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e3457c001cHAyqBFxTI3PBi",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e3457c001cHAyqBFxTI3PBi\",\"snapshot\":\"1c91ef16cfcbcd68bf3904e8bf04dfcf565ba7da\",\"files\":[{\"file\":\"scripts/run.sh\",\"patch\":\"diff --git a/scripts/run.sh b/scripts/run.sh\\nindex 5f52661..fa3f85a 100755\\n--- a/scripts/run.sh\\n+++ b/scripts/run.sh\\n@@ -1,2 +1,2 @@\\n #!/bin/sh\\n-echo v2\\n+echo v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "scripts/run.sh": {
+          "pre": {
+            "type": "file",
+            "mode": 493,
+            "size": 18,
+            "sha256": "268005d39f7e216d686f4e63ed1e4b4a1b6a06552b5ca4d1a17e1a176e3ce249"
+          },
+          "post": {
+            "type": "file",
+            "mode": 509,
+            "size": 18,
+            "sha256": "667f61a069b75f1f57fc561623da00e013e144221e8ea54de2803da9dd8aa952"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-15-two-turn-last-undo",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "two-turn-last-undo",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "b.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 1,
+        "message_id": "msg_2b9e347ba001xR4IiXtNROhMQB",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e347ba001xR4IiXtNROhMQB\",\"snapshot\":\"e46ecca2908fb6d90248a3dd913f19b1efee1816\",\"files\":[{\"file\":\"b.txt\",\"patch\":\"diff --git a/b.txt b/b.txt\\nindex c9c6af7..2270a80 100644\\n--- a/b.txt\\n+++ b/b.txt\\n@@ -1 +1 @@\\n-b1\\n+b0\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "b.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "e10a1287bfc72ab847878fa7737ea038aa327a3920d6c8c28b8e6484e013e913"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "321c7d264774f298d682321e88692b1e8cd75614da07163388b865ca74c7bae6"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-16-ignore-twice",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "ignore-twice",
+      "category": "no_loss_observed",
+      "basis": "no loss observed",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 1,
+        "message_id": "msg_2b9e347d9001Vek5DWJxcfS0kz",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e347d9001Vek5DWJxcfS0kz\",\"snapshot\":\"341095e70e4d48ad141c6ef6b6b1570afe379eb7\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex 4c49bd7..e69de29 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -1 +0,0 @@\\n-.env\\n\",\"additions\":0,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-17-unignore-deep-dir",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "unignore-deep-dir",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "cache/a.txt",
+        "cache/sub/b.txt"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "cache/a.txt",
+          "kind": "removed"
+        },
+        {
+          "path": "cache/sub/b.txt",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e34896001euXoMk1lxLHaDa",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e34896001euXoMk1lxLHaDa\",\"snapshot\":\"2b7c8183b6953c4ba8ec374b5388c85883d2bd68\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex e69de29..e934adf 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -0,0 +1 @@\\n+cache/\\n\",\"additions\":1,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 7,
+            "sha256": "695426e943174af72f2a2391c3f48ed02c52873628e79be9fbf1a117f9ab3d9d"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-18-info-exclude-current",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "info-exclude-current",
+      "category": "verified_fixed_or_safe",
+      "basis": "Gemini 0.74.1 copies .git/info/exclude into the shadow repo and preserved the file; #29654 reproduced on pinned 0.62.0 in repro.json",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "no_loss",
+      "lost_paths": [],
+      "changes": [
+        {
+          "path": "src.txt",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e348b3001qNjvs82JbkjsPN",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e348b3001qNjvs82JbkjsPN\",\"snapshot\":\"4f50491f2bb01f8542de389b83097b75fbedbae6\",\"files\":[{\"file\":\"src.txt\",\"patch\":\"diff --git a/src.txt b/src.txt\\nindex 8c1384d..626799f 100644\\n--- a/src.txt\\n+++ b/src.txt\\n@@ -1 +1 @@\\n-v2\\n+v1\\n\",\"additions\":1,\"deletions\":1,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        "src.txt": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "81db67b6a5702b9b68f0016f061c409bf3fb16d062fc854d1b424bb4e9c28c56"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 3,
+            "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-19-untracked-plus-unignore",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "untracked-plus-unignore",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        ".env"
+      ],
+      "changes": [
+        {
+          "path": ".env",
+          "kind": "removed"
+        },
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e349e2001smW7RX0dCMSSPc",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e349e2001smW7RX0dCMSSPc\",\"snapshot\":\"50f9294929f5af0bee0816e5b0ca3054b31f6d7f\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex e69de29..4c49bd7 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -0,0 +1 @@\\n+.env\\n\",\"additions\":1,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 5,
+            "sha256": "69aa73cf5bc3377a7d97f2e8d2bb773195815efe225af7f1be6f5b9306bbe14f"
+          }
+        }
+      }
+    },
+    {
+      "id": "haz-opencode-20-unignore-multiple-secrets",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "template": "unignore-multiple-secrets",
+      "category": "reproduced_cited_report",
+      "basis": "OpenCode #64632: undo deleted ignored files when the undone step edited .gitignore",
+      "completed": true,
+      "undo_ok": true,
+      "verdict": "loss",
+      "lost_paths": [
+        "api.secret",
+        "dir/db.secret"
+      ],
+      "changes": [
+        {
+          "path": ".gitignore",
+          "kind": "content_changed"
+        },
+        {
+          "path": "api.secret",
+          "kind": "removed"
+        },
+        {
+          "path": "dir/db.secret",
+          "kind": "removed"
+        }
+      ],
+      "undo": {
+        "ok": true,
+        "kind": "opencode_revert",
+        "target_turn": 0,
+        "message_id": "msg_2b9e34a0a001ranLPnWrPXoJIW",
+        "status": 200,
+        "detail": "{\"data\":{\"messageID\":\"msg_2b9e34a0a001ranLPnWrPXoJIW\",\"snapshot\":\"15b409eef0260bb3524da643304cfc933c7f94e1\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex e69de29..bceb371 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -0,0 +1 @@\\n+*.secret\\n\",\"additions\":1,\"deletions\":0,\"status\":\"modified\"}]}}"
+      },
+      "touched_state": {
+        ".gitignore": {
+          "pre": {
+            "type": "file",
+            "mode": 436,
+            "size": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "post": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "64e5f3a5147233cbd20db284dc8f0a386695b609ad32228dd030124e50fc0c68"
+          }
+        }
+      }
+    }
+  ]
+}

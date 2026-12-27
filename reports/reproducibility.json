@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_by": "experiments/run_experiments.py",
+  "run_a_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3",
+  "run_b_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3",
+  "run_resume_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3",
+  "two_full_runs_match": true,
+  "resumed_matches": true,
+  "kill_and_resume": {
+    "interrupted": true,
+    "kill_signal": "SIGKILL",
+    "kill_method": "SIGKILL to process group of `undoproof run` after ledger threshold",
+    "kill_target_ledger_cases": 24,
+    "killed_ledger_cases": 24,
+    "killed_exit_code": -9,
+    "killed_report_written": false,
+    "resumed_cases": 24,
+    "resumed_exit_code": 0,
+    "resumed_report_total_cases": 120,
+    "resumed_log_tail": " },\n  \"agents\": [\n    {\n      \"name\": \"opencode\",\n      \"version\": \"2.6.7\",\n      \"completed\": 40,\n      \"scenarios\": 40,\n      \"network_namespace\": \"bwrap --unshare-net\"\n    },\n    {\n      \"name\": \"gemini\",\n      \"version\": \"0.74.1\",\n      \"completed\": 40,\n      \"scenarios\": 40,\n      \"network_namespace\": \"bwrap --unshare-net\"\n    },\n    {\n      \"name\": \"cline\",\n      \"version\": \"3.0.77\",\n      \"completed\": 40,\n      \"scenarios\": 40,\n      \"network_namespace\": \"bwrap --unshare-net\"\n    }\n  ]\n}\n"
+  }
+}

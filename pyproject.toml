@@ -1,0 +1,46 @@
+[project]
+name = "undoproof"
+version = "0.1.0"
+description = "Test which files coding-agent undo/restore/rewind destroys"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "openbenchwork" }]
+dependencies = []
+
+[project.scripts]
+undoproof = "undoproof.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --basetemp=.runtime/pytest-tmp"
+markers = ["live: real-tool tests requiring pinned agent CLIs"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".runtime", ".venv", "dist", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+undoproof = ["helpers/*.mjs"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

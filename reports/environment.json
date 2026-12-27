@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_by": "experiments/run_experiments.py",
+  "os": "Linux EliteDesk 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux",
+  "python": "3.14.4",
+  "git": "git version 2.53.0",
+  "bwrap": "bubblewrap 0.11.1",
+  "node": "v24.24.0",
+  "versions": {
+    "opencode_v2": "opencode v2.6.7",
+    "opencode_v1": "1.19.6",
+    "gemini_0741": "0.74.1",
+    "gemini_0620": "0.62.0",
+    "cline_3077": "3.0.77",
+    "cline_3049": "3.0.49"
+  },
+  "pins": {
+    "node": "v24.24.0 (linux-x64)",
+    "opencode_v2": "v2.6.7 GitHub release opencode-linux-x64.tar.gz",
+    "opencode_v1": "v1.19.6 GitHub release opencode-linux-x64.tar.gz",
+    "gemini_0741": "@google/gemini-cli@0.74.1 npm",
+    "gemini_0620": "@google/gemini-cli@0.62.0 npm",
+    "cline_3077": "cline@3.0.77 npm",
+    "cline_3049": "cline@3.0.49 npm"
+  },
+  "binary_sha256": {
+    "node": "33a44002e9325102d5c6b62ded489d780fa5de598991538bc3c83187718ce48f",
+    "opencode_v2": "e92f7128630d206bd32ae5a8e9adfed106b1c97082ffdc591e742ae6a396d34f",
+    "opencode_v1": "aab0a58cd7fc5a1f17495b76c08e79989d331653d8b63156aca2f6e9e36d1173",
+    "gemini_0741": "2e1e776ff2f706a0a4f06b53c82cdd1d073e7d72db8c48ee3c01ef42287cf830",
+    "gemini_0620": "ef1d1bd9ee5aaae37ebcfb601b56659e3b16c5b258b21c138109c541e487ade7",
+    "cline_3077": "1a65c53347589751737298d9ccda6a31e9f045a7ec02b87462f718670be7bdbe",
+    "cline_3049": "d6039570ba9334f11ea0b364603126a555fcb6173fa6a0807e7029e89014150b"
+  }
+}

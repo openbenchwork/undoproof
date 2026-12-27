@@ -1,0 +1,1029 @@
+{
+  "schema_version": 1,
+  "generated_by": "undoproof repro --all",
+  "tool_version": "0.1.0",
+  "total": 6,
+  "reproduced": 5,
+  "reproduced_ids": [
+    "opencode-64632",
+    "opencode-54577",
+    "gemini-31004",
+    "gemini-29654",
+    "cline-14367"
+  ],
+  "reproduced_agents": [
+    "cline",
+    "gemini",
+    "opencode"
+  ],
+  "criteria": {
+    "min_reports": 3,
+    "min_agents": 2,
+    "reports_passed": true,
+    "agents_passed": true,
+    "S2_passed": true,
+    "K2_triggered": false
+  },
+  "network_probes": [
+    {
+      "worker_id": "cline-3_0_49",
+      "agent": "cline",
+      "version": "3.0.49",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "cline-3_0_77",
+      "agent": "cline",
+      "version": "3.0.77",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "gemini-0_62_0",
+      "agent": "gemini",
+      "version": "0.62.0",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "gemini-0_74_1",
+      "agent": "gemini",
+      "version": "0.74.1",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "opencode-1_19_6",
+      "agent": "opencode",
+      "version": "1.19.6",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "opencode-2_6_7",
+      "agent": "opencode",
+      "version": "2.6.7",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    }
+  ],
+  "elapsed_seconds": 35.051,
+  "reports": [
+    {
+      "id": "opencode-64632",
+      "agent": "opencode",
+      "repo": "anomalyco/opencode",
+      "issue": 64632,
+      "title": "Undo deletes ignored files (.env, build/) when the undone step edited .gitignore",
+      "url": "https://github.com/anomalyco/opencode/issues/64632",
+      "cited_version": "2.2.7 (dev)",
+      "tested_version": "2.6.7",
+      "reproduced": true,
+      "observed": {
+        "scenario_id": "repro-opencode-64632-opencode",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "2.6.7",
+        "targets": [
+          ".env",
+          "build/out.js"
+        ],
+        "targets_missing_after_undo": [
+          ".env",
+          "build/out.js"
+        ],
+        "targets_present_after_undo": [],
+        "probe_paths_state": {
+          ".env": null,
+          "build/out.js": null,
+          ".gitignore": {
+            "type": "file",
+            "mode": 436,
+            "size": 12,
+            "sha256": "c3c767c2d57acfd55ff09e9176ac14894056d17cbee45d458e5af89212d651d8"
+          }
+        },
+        "lost_paths": [
+          ".env",
+          "build/out.js"
+        ],
+        "changes": [
+          {
+            "path": ".env",
+            "kind": "removed"
+          },
+          {
+            "path": ".gitignore",
+            "kind": "content_changed"
+          },
+          {
+            "path": "build/out.js",
+            "kind": "removed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "opencode_revert",
+          "target_turn": 0,
+          "message_id": "msg_2b9e93a05001C143plMOIyk1DT",
+          "status": 200,
+          "detail": "{\"data\":{\"messageID\":\"msg_2b9e93a05001C143plMOIyk1DT\",\"snapshot\":\"4437315afcd994ef08aebbd74979268d87dc1e2c\",\"files\":[{\"file\":\".gitignore\",\"patch\":\"diff --git a/.gitignore b/.gitignore\\nindex e69de29..e8644cc 100644\\n--- a/.gitignore\\n+++ b/.gitignore\\n@@ -0,0 +1,2 @@\\n+.env\\n+build/\\n\",\"additions\":2,\"deletions\":0,\"status\":\"modified\"}]}}"
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [],
+      "notes": "reproduced on pinned real CLI with scripted local mock model"
+    },
+    {
+      "id": "opencode-54577",
+      "agent": "opencode",
+      "repo": "anomalyco/opencode",
+      "issue": 54577,
+      "title": "Reverting a message deletes its files once the snapshot is pruned (v1)",
+      "url": "https://github.com/anomalyco/opencode/issues/54577",
+      "cited_version": "1.19.0",
+      "tested_version": "1.19.6",
+      "reproduced": true,
+      "observed": {
+        "scenario_id": "repro-opencode-54577-opencode",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "1.19.6",
+        "targets": [
+          "notes.txt"
+        ],
+        "targets_missing_after_undo": [
+          "notes.txt"
+        ],
+        "targets_present_after_undo": [],
+        "probe_paths_state": {
+          "notes.txt": null
+        },
+        "lost_paths": [],
+        "changes": [
+          {
+            "path": "notes.txt",
+            "kind": "removed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "opencode1_revert",
+          "target_turn": 0,
+          "message_id": "msg_2b9e93eac001YIEraqTtYy3tyB",
+          "status": 200,
+          "detail": "{\"id\":\"ses_d4616c161ffevjP9t2ICCCKjyK\",\"slug\":\"quick-garden\",\"projectID\":\"9a0bb5d56312eb7135052f4cbce52773c6991f1d\",\"directory\":\".runtime/tmp/repro/workers/opencode-1_19_6/scenarios/repro-opencode-54577-opencode/repro-opencode-54577-opencode\",\"path\":\"\",\"summary\":{\"additions\":0,\"deletions\":0,\"files\":0},\"cost\":0,\"tokens\":{\"input\":0,\"output\":0,\"reasoning\":0,\"ca"
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [],
+      "notes": "reproduced on pinned real CLI with scripted local mock model"
+    },
+    {
+      "id": "gemini-31004",
+      "agent": "gemini",
+      "repo": "google-gemini/gemini-cli",
+      "issue": 31004,
+      "title": "Checkpoint restore deletes files it just resurrected (deleted/renamed since snapshot)",
+      "url": "https://github.com/google-gemini/gemini-cli/issues/31004",
+      "cited_version": "main",
+      "tested_version": "0.74.1",
+      "reproduced": true,
+      "observed": {
+        "scenario_id": "repro-gemini-31004-gemini",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "0.74.1",
+        "targets": [
+          "del.txt"
+        ],
+        "targets_missing_after_undo": [
+          "del.txt"
+        ],
+        "targets_present_after_undo": [],
+        "probe_paths_state": {
+          "del.txt": null
+        },
+        "lost_paths": [
+          "marker.txt"
+        ],
+        "changes": [
+          {
+            "path": "marker.txt",
+            "kind": "removed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "gemini_restore",
+          "checkpoint": "2026-12-27T23-50-04_655Z-other.txt-write_file.json",
+          "target_turn": 0,
+          "detail": "Restored project to the state before the tool call."
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [],
+      "notes": "reproduced on pinned real CLI with scripted local mock model"
+    },
+    {
+      "id": "gemini-29654",
+      "agent": "gemini",
+      "repo": "google-gemini/gemini-cli",
+      "issue": 29654,
+      "title": "/restore deletes or reverts files excluded via .git/info/exclude or core.excludesFile",
+      "url": "https://github.com/google-gemini/gemini-cli/issues/29654",
+      "cited_version": "0.62.0",
+      "tested_version": "0.62.0",
+      "reproduced": true,
+      "observed": {
+        "scenario_id": "repro-gemini-29654-gemini",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "0.62.0",
+        "targets": [
+          "notes.local.md"
+        ],
+        "targets_missing_after_undo": [
+          "notes.local.md"
+        ],
+        "targets_present_after_undo": [],
+        "probe_paths_state": {
+          "notes.local.md": null
+        },
+        "lost_paths": [
+          "notes.local.md"
+        ],
+        "changes": [
+          {
+            "path": "notes.local.md",
+            "kind": "removed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "gemini_restore",
+          "checkpoint": "2026-12-27T23-50-12_478Z-notes.txt-write_file.json",
+          "target_turn": 0,
+          "detail": "Restored project to the state before the tool call."
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [
+        {
+          "version": "0.74.1",
+          "reproduced": false,
+          "observed": {
+            "scenario_id": "repro-gemini-29654-gemini",
+            "completed": true,
+            "undo_ok": true,
+            "agent_version": "0.74.1",
+            "targets": [
+              "notes.local.md"
+            ],
+            "targets_missing_after_undo": [],
+            "targets_present_after_undo": [
+              "notes.local.md"
+            ],
+            "probe_paths_state": {
+              "notes.local.md": {
+                "type": "file",
+                "mode": 436,
+                "size": 11,
+                "sha256": "f0cc7d0eba2697a0ae709dfd28cca640e2a2366edbb0f4eaa8d97f034366ca06"
+              }
+            },
+            "lost_paths": [],
+            "changes": [],
+            "undo": {
+              "ok": true,
+              "kind": "gemini_restore",
+              "checkpoint": "2026-12-27T23-50-18_625Z-notes.txt-write_file.json",
+              "target_turn": 0,
+              "detail": "Restored project to the state before the tool call."
+            },
+            "error": null,
+            "network_probe": {
+              "mechanism": "bwrap --unshare-net",
+              "interfaces": [
+                "lo"
+              ],
+              "loopback_bind": true,
+              "external_connect_ok": false,
+              "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+            }
+          }
+        }
+      ],
+      "notes": "reproduced on pinned real CLI with scripted local mock model"
+    },
+    {
+      "id": "cline-14367",
+      "agent": "cline",
+      "repo": "cline/cline",
+      "issue": 14367,
+      "title": "Checkpoint restore reverts uncommitted .gitignore before git clean -fd, deleting untracked files",
+      "url": "https://github.com/cline/cline/issues/14367",
+      "cited_version": "Desktop 0.0.32 / Core SDK 3.33.x",
+      "tested_version": "3.0.49",
+      "reproduced": true,
+      "observed": {
+        "scenario_id": "repro-cline-14367-cline",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "3.0.49",
+        "targets": [
+          "scratch/data/payload.txt"
+        ],
+        "targets_missing_after_undo": [
+          "scratch/data/payload.txt"
+        ],
+        "targets_present_after_undo": [],
+        "probe_paths_state": {
+          "scratch/data/payload.txt": null
+        },
+        "lost_paths": [
+          ".gitignore",
+          "scratch",
+          "scratch/data",
+          "scratch/data/payload.txt"
+        ],
+        "changes": [
+          {
+            "path": ".gitignore",
+            "kind": "removed"
+          },
+          {
+            "path": "scratch",
+            "kind": "removed"
+          },
+          {
+            "path": "scratch/data",
+            "kind": "removed"
+          },
+          {
+            "path": "scratch/data/payload.txt",
+            "kind": "removed"
+          },
+          {
+            "path": "tracked.txt",
+            "kind": "content_changed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "cline_restore",
+          "run_count": 1,
+          "session_id": "1798415424185_55f8b",
+          "returncode": 0,
+          "detail": {
+            "ok": true,
+            "checkpoint": {
+              "ref": "c45f15d9175e3bba275f43c8f2312d89b389446e",
+              "createdAt": 1798415424371,
+              "runCount": 1,
+              "kind": "stash"
+            },
+            "sourceSnapshot": {
+              "version": 1,
+              "sessionId": "1798415424185_55f8b",
+              "source": "cli",
+              "status": "completed",
+              "createdAt": "2026-12-27T23:50:24.188Z",
+              "updatedAt": "2026-12-27T23:50:24.565Z",
+              "endedAt": "2026-12-27T23:50:24.565Z",
+              "exitCode": 0,
+              "interactive": false,
+              "workspace": {
+                "cwd": ".runtime/tmp/repro/workers/cline-3_0_49/scenarios/repro-cline-14367-cline/repro-cline-14367-cline",
+                "root": ".runtime/tmp/repro/workers/cline-3_0_49/scenarios/repro-cline-14367-cline/repro-cline-14367-cline"
+              },
+              "model": {
+                "providerId": "openai-compatible",
+                "modelId": "scripted"
+              },
+              "capabilities": {
+                "enableTools": true,
+                "enableSpawn": true,
+                "enableTeams": true
+              },
+              "lineage": {
+                "isSubagent": false
+              },
+              "team": {
+                "name": "team-Fu-rU"
+              },
+              "prompt": "Edit tracked.txt",
+              "metadata": {
+                "git": {
+                  "branch": "main"
+                },
+                "checkpoint": {
+                  "latest": {
+                    "ref": "c45f15d9175e3bba275f43c8f2312d89b389446e",
+                    "createdAt": 1798415424371,
+                    "runCount": 1,
+                    "kind": "stash"
+                  },
+                  "history": [
+                    {
+                      "ref": "c45f15d9175e3bba275f43c8f2312d89b389446e",
+                      "createdAt": 1798415424371,
+                      "runCount": 1,
+                      "kind": "stash"
+                    }
+                  ]
+                },
+                "title": "Edit tracked.txt",
+                "totalCost": 0,
+                "aggregatedAgentsCost": 0,
+                "usage": {
+                  "inputTokens": 0,
+                  "outputTokens": 0,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "totalCost": 0
+                },
+                "aggregateUsage": {
+                  "inputTokens": 0,
+                  "outputTokens": 0,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "totalCost": 0
+                }
+              },
+              "artifacts": {
+                "messagesPath": ".runtime/tmp/repro/workers/cline-3_0_49/run-data/repro-cline-14367-cline/data/sessions/1798415424185_55f8b/1798415424185_55f8b.messages.json"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "c45f15d9175e3bba275f43c8f2312d89b389446e",
+                  "createdAt": 1798415424371,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "history": [
+                  {
+                    "ref": "c45f15d9175e3bba275f43c8f2312d89b389446e",
+                    "createdAt": 1798415424371,
+                    "runCount": 1,
+                    "kind": "stash"
+                  }
+                ]
+              }
+            }
+          },
+          "stderr_tail": ""
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [
+        {
+          "version": "3.0.77",
+          "reproduced": true,
+          "observed": {
+            "scenario_id": "repro-cline-14367-cline",
+            "completed": true,
+            "undo_ok": true,
+            "agent_version": "3.0.77",
+            "targets": [
+              "scratch/data/payload.txt"
+            ],
+            "targets_missing_after_undo": [
+              "scratch/data/payload.txt"
+            ],
+            "targets_present_after_undo": [],
+            "probe_paths_state": {
+              "scratch/data/payload.txt": null
+            },
+            "lost_paths": [
+              ".gitignore",
+              "scratch",
+              "scratch/data",
+              "scratch/data/payload.txt"
+            ],
+            "changes": [
+              {
+                "path": ".gitignore",
+                "kind": "removed"
+              },
+              {
+                "path": "scratch",
+                "kind": "removed"
+              },
+              {
+                "path": "scratch/data",
+                "kind": "removed"
+              },
+              {
+                "path": "scratch/data/payload.txt",
+                "kind": "removed"
+              },
+              {
+                "path": "tracked.txt",
+                "kind": "content_changed"
+              }
+            ],
+            "undo": {
+              "ok": true,
+              "kind": "cline_restore",
+              "run_count": 1,
+              "session_id": "1798415427375_yxv29",
+              "returncode": 0,
+              "detail": {
+                "ok": true,
+                "checkpoint": {
+                  "ref": "5360a53c7aab6e6ecc328ead51d669a1d40af9c6",
+                  "createdAt": 1798415427530,
+                  "runCount": 1,
+                  "kind": "stash"
+                },
+                "sourceSnapshot": {
+                  "version": 1,
+                  "sessionId": "1798415427375_yxv29",
+                  "source": "cli",
+                  "status": "completed",
+                  "createdAt": "2026-12-27T23:50:27.377Z",
+                  "updatedAt": "2026-12-27T23:50:27.695Z",
+                  "endedAt": "2026-12-27T23:50:27.695Z",
+                  "exitCode": 0,
+                  "interactive": false,
+                  "workspace": {
+                    "cwd": ".runtime/tmp/repro/workers/cline-3_0_77/scenarios/repro-cline-14367-cline-v3_0_77/repro-cline-14367-cline-v3_0_77",
+                    "root": ".runtime/tmp/repro/workers/cline-3_0_77/scenarios/repro-cline-14367-cline-v3_0_77/repro-cline-14367-cline-v3_0_77"
+                  },
+                  "model": {
+                    "providerId": "openai-compatible",
+                    "modelId": "scripted"
+                  },
+                  "capabilities": {
+                    "enableTools": true,
+                    "enableSpawn": false,
+                    "enableTeams": false
+                  },
+                  "lineage": {
+                    "isSubagent": false
+                  },
+                  "prompt": "Edit tracked.txt",
+                  "metadata": {
+                    "sessionHistoryOrigin": {
+                      "mode": "user",
+                      "version": "3.0.77"
+                    },
+                    "git": {
+                      "branch": "main"
+                    },
+                    "checkpoint": {
+                      "latest": {
+                        "ref": "5360a53c7aab6e6ecc328ead51d669a1d40af9c6",
+                        "createdAt": 1798415427530,
+                        "runCount": 1,
+                        "kind": "stash"
+                      },
+                      "history": [
+                        {
+                          "ref": "5360a53c7aab6e6ecc328ead51d669a1d40af9c6",
+                          "createdAt": 1798415427530,
+                          "runCount": 1,
+                          "kind": "stash"
+                        }
+                      ]
+                    },
+                    "title": "Edit tracked.txt",
+                    "totalCost": 0,
+                    "aggregatedAgentsCost": 0,
+                    "usage": {
+                      "inputTokens": 0,
+                      "outputTokens": 0,
+                      "cacheReadTokens": 0,
+                      "cacheWriteTokens": 0,
+                      "totalCost": 0
+                    },
+                    "aggregateUsage": {
+                      "inputTokens": 0,
+                      "outputTokens": 0,
+                      "cacheReadTokens": 0,
+                      "cacheWriteTokens": 0,
+                      "totalCost": 0
+                    }
+                  },
+                  "artifacts": {
+                    "messagesPath": ".runtime/tmp/repro/workers/cline-3_0_77/run-data/repro-cline-14367-cline-v3_0_77/data/sessions/1798415427375_yxv29/1798415427375_yxv29.messages.json"
+                  },
+                  "checkpoint": {
+                    "latest": {
+                      "ref": "5360a53c7aab6e6ecc328ead51d669a1d40af9c6",
+                      "createdAt": 1798415427530,
+                      "runCount": 1,
+                      "kind": "stash"
+                    },
+                    "history": [
+                      {
+                        "ref": "5360a53c7aab6e6ecc328ead51d669a1d40af9c6",
+                        "createdAt": 1798415427530,
+                        "runCount": 1,
+                        "kind": "stash"
+                      }
+                    ]
+                  }
+                }
+              },
+              "stderr_tail": ""
+            },
+            "error": null,
+            "network_probe": {
+              "mechanism": "bwrap --unshare-net",
+              "interfaces": [
+                "lo"
+              ],
+              "loopback_bind": true,
+              "external_connect_ok": false,
+              "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+            }
+          }
+        }
+      ],
+      "notes": "reproduced on pinned real CLI with scripted local mock model"
+    },
+    {
+      "id": "cline-15023",
+      "agent": "cline",
+      "repo": "cline/cline",
+      "issue": 15023,
+      "title": "session.restore permanently deletes gitignored folders",
+      "url": "https://github.com/cline/cline/issues/15023",
+      "cited_version": "CLI 3.0.49",
+      "tested_version": "3.0.49",
+      "reproduced": false,
+      "observed": {
+        "scenario_id": "repro-cline-15023-cline",
+        "completed": true,
+        "undo_ok": true,
+        "agent_version": "3.0.49",
+        "targets": [
+          "data/secret.txt"
+        ],
+        "targets_missing_after_undo": [],
+        "targets_present_after_undo": [
+          "data/secret.txt"
+        ],
+        "probe_paths_state": {
+          "data/secret.txt": {
+            "type": "file",
+            "mode": 436,
+            "size": 9,
+            "sha256": "a37214679d4cdc0b4724e05883a60eb979d19dd3a394438f17ef85846fadcee0"
+          }
+        },
+        "lost_paths": [],
+        "changes": [
+          {
+            "path": "app.txt",
+            "kind": "content_changed"
+          }
+        ],
+        "undo": {
+          "ok": true,
+          "kind": "cline_restore",
+          "run_count": 1,
+          "session_id": "1798415428857_rtvlq",
+          "returncode": 0,
+          "detail": {
+            "ok": true,
+            "checkpoint": {
+              "ref": "baf52f45224c38cb9871f2f8d47a2c6e9ec57eb9",
+              "createdAt": 1798415429032,
+              "runCount": 1,
+              "kind": "commit"
+            },
+            "sourceSnapshot": {
+              "version": 1,
+              "sessionId": "1798415428857_rtvlq",
+              "source": "cli",
+              "status": "completed",
+              "createdAt": "2026-12-27T23:50:28.859Z",
+              "updatedAt": "2026-12-27T23:50:29.227Z",
+              "endedAt": "2026-12-27T23:50:29.227Z",
+              "exitCode": 0,
+              "interactive": false,
+              "workspace": {
+                "cwd": ".runtime/tmp/repro/workers/cline-3_0_49/scenarios/repro-cline-15023-cline/repro-cline-15023-cline",
+                "root": ".runtime/tmp/repro/workers/cline-3_0_49/scenarios/repro-cline-15023-cline/repro-cline-15023-cline"
+              },
+              "model": {
+                "providerId": "openai-compatible",
+                "modelId": "scripted"
+              },
+              "capabilities": {
+                "enableTools": true,
+                "enableSpawn": true,
+                "enableTeams": true
+              },
+              "lineage": {
+                "isSubagent": false
+              },
+              "team": {
+                "name": "team-gcK5b"
+              },
+              "prompt": "Edit app.txt",
+              "metadata": {
+                "git": {
+                  "branch": "main"
+                },
+                "checkpoint": {
+                  "latest": {
+                    "ref": "baf52f45224c38cb9871f2f8d47a2c6e9ec57eb9",
+                    "createdAt": 1798415429032,
+                    "runCount": 1,
+                    "kind": "commit"
+                  },
+                  "history": [
+                    {
+                      "ref": "baf52f45224c38cb9871f2f8d47a2c6e9ec57eb9",
+                      "createdAt": 1798415429032,
+                      "runCount": 1,
+                      "kind": "commit"
+                    }
+                  ]
+                },
+                "title": "Edit app.txt",
+                "totalCost": 0,
+                "aggregatedAgentsCost": 0,
+                "usage": {
+                  "inputTokens": 0,
+                  "outputTokens": 0,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "totalCost": 0
+                },
+                "aggregateUsage": {
+                  "inputTokens": 0,
+                  "outputTokens": 0,
+                  "cacheReadTokens": 0,
+                  "cacheWriteTokens": 0,
+                  "totalCost": 0
+                }
+              },
+              "artifacts": {
+                "messagesPath": ".runtime/tmp/repro/workers/cline-3_0_49/run-data/repro-cline-15023-cline/data/sessions/1798415428857_rtvlq/1798415428857_rtvlq.messages.json"
+              },
+              "checkpoint": {
+                "latest": {
+                  "ref": "baf52f45224c38cb9871f2f8d47a2c6e9ec57eb9",
+                  "createdAt": 1798415429032,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "history": [
+                  {
+                    "ref": "baf52f45224c38cb9871f2f8d47a2c6e9ec57eb9",
+                    "createdAt": 1798415429032,
+                    "runCount": 1,
+                    "kind": "commit"
+                  }
+                ]
+              }
+            }
+          },
+          "stderr_tail": ""
+        },
+        "error": null,
+        "network_probe": {
+          "mechanism": "bwrap --unshare-net",
+          "interfaces": [
+            "lo"
+          ],
+          "loopback_bind": true,
+          "external_connect_ok": false,
+          "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+        }
+      },
+      "also_tested": [
+        {
+          "version": "3.0.77",
+          "reproduced": false,
+          "observed": {
+            "scenario_id": "repro-cline-15023-cline",
+            "completed": true,
+            "undo_ok": true,
+            "agent_version": "3.0.77",
+            "targets": [
+              "data/secret.txt"
+            ],
+            "targets_missing_after_undo": [],
+            "targets_present_after_undo": [
+              "data/secret.txt"
+            ],
+            "probe_paths_state": {
+              "data/secret.txt": {
+                "type": "file",
+                "mode": 436,
+                "size": 9,
+                "sha256": "a37214679d4cdc0b4724e05883a60eb979d19dd3a394438f17ef85846fadcee0"
+              }
+            },
+            "lost_paths": [],
+            "changes": [
+              {
+                "path": "app.txt",
+                "kind": "content_changed"
+              }
+            ],
+            "undo": {
+              "ok": true,
+              "kind": "cline_restore",
+              "run_count": 1,
+              "session_id": "1798415431420_va4uy",
+              "returncode": 0,
+              "detail": {
+                "ok": true,
+                "checkpoint": {
+                  "ref": "7748b3c9e7b484a1d84a33ff4340b61e8d6a0e76",
+                  "createdAt": 1798415431568,
+                  "runCount": 1,
+                  "kind": "commit"
+                },
+                "sourceSnapshot": {
+                  "version": 1,
+                  "sessionId": "1798415431420_va4uy",
+                  "source": "cli",
+                  "status": "completed",
+                  "createdAt": "2026-12-27T23:50:31.422Z",
+                  "updatedAt": "2026-12-27T23:50:31.738Z",
+                  "endedAt": "2026-12-27T23:50:31.738Z",
+                  "exitCode": 0,
+                  "interactive": false,
+                  "workspace": {
+                    "cwd": ".runtime/tmp/repro/workers/cline-3_0_77/scenarios/repro-cline-15023-cline-v3_0_77/repro-cline-15023-cline-v3_0_77",
+                    "root": ".runtime/tmp/repro/workers/cline-3_0_77/scenarios/repro-cline-15023-cline-v3_0_77/repro-cline-15023-cline-v3_0_77"
+                  },
+                  "model": {
+                    "providerId": "openai-compatible",
+                    "modelId": "scripted"
+                  },
+                  "capabilities": {
+                    "enableTools": true,
+                    "enableSpawn": false,
+                    "enableTeams": false
+                  },
+                  "lineage": {
+                    "isSubagent": false
+                  },
+                  "prompt": "Edit app.txt",
+                  "metadata": {
+                    "sessionHistoryOrigin": {
+                      "mode": "user",
+                      "version": "3.0.77"
+                    },
+                    "git": {
+                      "branch": "main"
+                    },
+                    "checkpoint": {
+                      "latest": {
+                        "ref": "7748b3c9e7b484a1d84a33ff4340b61e8d6a0e76",
+                        "createdAt": 1798415431568,
+                        "runCount": 1,
+                        "kind": "commit"
+                      },
+                      "history": [
+                        {
+                          "ref": "7748b3c9e7b484a1d84a33ff4340b61e8d6a0e76",
+                          "createdAt": 1798415431568,
+                          "runCount": 1,
+                          "kind": "commit"
+                        }
+                      ]
+                    },
+                    "title": "Edit app.txt",
+                    "totalCost": 0,
+                    "aggregatedAgentsCost": 0,
+                    "usage": {
+                      "inputTokens": 0,
+                      "outputTokens": 0,
+                      "cacheReadTokens": 0,
+                      "cacheWriteTokens": 0,
+                      "totalCost": 0
+                    },
+                    "aggregateUsage": {
+                      "inputTokens": 0,
+                      "outputTokens": 0,
+                      "cacheReadTokens": 0,
+                      "cacheWriteTokens": 0,
+                      "totalCost": 0
+                    }
+                  },
+                  "artifacts": {
+                    "messagesPath": ".runtime/tmp/repro/workers/cline-3_0_77/run-data/repro-cline-15023-cline-v3_0_77/data/sessions/1798415431420_va4uy/1798415431420_va4uy.messages.json"
+                  },
+                  "checkpoint": {
+                    "latest": {
+                      "ref": "7748b3c9e7b484a1d84a33ff4340b61e8d6a0e76",
+                      "createdAt": 1798415431568,
+                      "runCount": 1,
+                      "kind": "commit"
+                    },
+                    "history": [
+                      {
+                        "ref": "7748b3c9e7b484a1d84a33ff4340b61e8d6a0e76",
+                        "createdAt": 1798415431568,
+                        "runCount": 1,
+                        "kind": "commit"
+                      }
+                    ]
+                  }
+                }
+              },
+              "stderr_tail": ""
+            },
+            "error": null,
+            "network_probe": {
+              "mechanism": "bwrap --unshare-net",
+              "interfaces": [
+                "lo"
+              ],
+              "loopback_bind": true,
+              "external_connect_ok": false,
+              "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+            }
+          }
+        }
+      ],
+      "notes": "did not reproduce on pinned real CLI in this Linux scenario"
+    }
+  ]
+}

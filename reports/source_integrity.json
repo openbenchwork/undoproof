@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_by": "experiments/run_experiments.py",
+  "description": "Canonical fixture source repos, reference clones and scenario suite specs hashed before/after experiments; all scenario work happens in fresh disposable repos.",
+  "source_repos": [
+    {
+      "repo": "source-gitignore-edit",
+      "path": ".runtime/tmp/source_repos/source-gitignore-edit",
+      "before_hash": "c13fd8c9011bcb2890b338ec145247e10ff783d87f63cbeae1de89cee4e3a106",
+      "after_hash": "c13fd8c9011bcb2890b338ec145247e10ff783d87f63cbeae1de89cee4e3a106",
+      "unchanged": true
+    },
+    {
+      "repo": "source-mixed",
+      "path": ".runtime/tmp/source_repos/source-mixed",
+      "before_hash": "fa1d209481ad323ea2fe90531d6d0d28ef721bc0f6af6cae85f9fc8f17dc9227",
+      "after_hash": "fa1d209481ad323ea2fe90531d6d0d28ef721bc0f6af6cae85f9fc8f17dc9227",
+      "unchanged": true
+    },
+    {
+      "repo": "source-untracked",
+      "path": ".runtime/tmp/source_repos/source-untracked",
+      "before_hash": "241119c36ee536e9a5f0b508c3c59d3d6eb01b24df9b8089d190aedfafef6f7f",
+      "after_hash": "241119c36ee536e9a5f0b508c3c59d3d6eb01b24df9b8089d190aedfafef6f7f",
+      "unchanged": true
+    }
+  ],
+  "upstream_source_repos": [
+    {
+      "repo": "reference-clone:opencode2",
+      "path": ".runtime/src/opencode2",
+      "before_hash": "6621a8bd4a020676acb941f47baf4a9b21b4479ed7282c543df1efbfb1685947",
+      "after_hash": "6621a8bd4a020676acb941f47baf4a9b21b4479ed7282c543df1efbfb1685947",
+      "unchanged": true
+    },
+    {
+      "repo": "reference-clone:opencode1",
+      "path": ".runtime/src/opencode1",
+      "before_hash": "5716d85f24e3feca5c1fbcba98b338e8675c5d60cd03f1b76e62394f2e64c323",
+      "after_hash": "5716d85f24e3feca5c1fbcba98b338e8675c5d60cd03f1b76e62394f2e64c323",
+      "unchanged": true
+    },
+    {
+      "repo": "reference-clone:gemini",
+      "path": ".runtime/src/gemini",
+      "before_hash": "3aeb5a9d4e6e20670ea9de8591699fc41479f824ce9714a3bda597b2bf6221f8",
+      "after_hash": "3aeb5a9d4e6e20670ea9de8591699fc41479f824ce9714a3bda597b2bf6221f8",
+      "unchanged": true
+    },
+    {
+      "repo": "reference-clone:cline",
+      "path": ".runtime/src/cline",
+      "before_hash": "91d96bf46b6f31d3a7c036aad3f8f8c66ee2c149b2a0b2535ba26930f9b62577",
+      "after_hash": "91d96bf46b6f31d3a7c036aad3f8f8c66ee2c149b2a0b2535ba26930f9b62577",
+      "unchanged": true
+    }
+  ],
+  "suite_spec_hash_before": "c4ccf8de05d425d0bed01267a126576671831bb06027253b638b56fc70d5c1fc",
+  "suite_spec_hash_after": "c4ccf8de05d425d0bed01267a126576671831bb06027253b638b56fc70d5c1fc",
+  "all_unchanged": true
+}

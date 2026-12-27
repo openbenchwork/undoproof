@@ -1,0 +1,1010 @@
+{
+  "schema_version": 1,
+  "generated_by": "experiments/run_scan_eval.py",
+  "description": "Static scan prediction vs real undo on 20 held-out disposable repos",
+  "repos_total": 20,
+  "repos_completed": 20,
+  "all_completed": true,
+  "true_positives": 21,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "precision_threshold": 0.95,
+  "recall_threshold": 0.95,
+  "passed": true,
+  "per_agent": {
+    "opencode": {
+      "repos": 8,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "cline": {
+      "repos": 7,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "gemini": {
+      "repos": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "network_probes": [
+    {
+      "worker_id": "cline",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "gemini",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    },
+    {
+      "worker_id": "opencode",
+      "mechanism": "bwrap --unshare-net",
+      "interfaces": [
+        "lo"
+      ],
+      "loopback_bind": true,
+      "external_connect_ok": false,
+      "external_connect_error": "OSError: [Errno 101] Network is unreachable"
+    }
+  ],
+  "elapsed_seconds": 45.209,
+  "repos": [
+    {
+      "id": "scan-01-opencode-env-exposed",
+      "agent": "opencode",
+      "template": "env-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        ".env"
+      ],
+      "gold_lost": [
+        ".env"
+      ],
+      "true_positive": [
+        ".env"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "notes.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "notes.txt"
+      ],
+      "reasons": {
+        ".env": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 1,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-02-opencode-build-exposed",
+      "agent": "opencode",
+      "template": "build-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "build/out.js",
+        "build/x/y.js"
+      ],
+      "gold_lost": [
+        "build/out.js",
+        "build/x/y.js"
+      ],
+      "true_positive": [
+        "build/out.js",
+        "build/x/y.js"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "build/out.js",
+        "build/x/y.js",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "build/out.js": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ],
+        "build/x/y.js": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-03-opencode-nested-exposed",
+      "agent": "opencode",
+      "template": "nested-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "sub/key.txt"
+      ],
+      "gold_lost": [
+        "sub/key.txt"
+      ],
+      "true_positive": [
+        "sub/key.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore",
+        "sub/key.txt"
+      ],
+      "post_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore"
+      ],
+      "reasons": {
+        "sub/key.txt": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 1,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-04-opencode-wildcard-secrets",
+      "agent": "opencode",
+      "template": "wildcard-secrets",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "a.secret",
+        "d/b.secret"
+      ],
+      "gold_lost": [
+        "a.secret",
+        "d/b.secret"
+      ],
+      "true_positive": [
+        "a.secret",
+        "d/b.secret"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "a.secret",
+        "d/b.secret",
+        "kept.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "kept.txt",
+        "src.txt"
+      ],
+      "reasons": {
+        "a.secret": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ],
+        "d/b.secret": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 5,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-05-opencode-mixed-keep-env",
+      "agent": "opencode",
+      "template": "mixed-keep-env",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "data/db.sqlite"
+      ],
+      "gold_lost": [
+        "data/db.sqlite"
+      ],
+      "true_positive": [
+        "data/db.sqlite"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "data/db.sqlite",
+        "src.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "data/db.sqlite": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-06-opencode-ignored-symlink-exposed",
+      "agent": "opencode",
+      "template": "ignored-symlink-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "current.log"
+      ],
+      "gold_lost": [
+        "current.log"
+      ],
+      "true_positive": [
+        "current.log"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "current.log",
+        "src.txt",
+        "target.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt",
+        "target.txt"
+      ],
+      "reasons": {
+        "current.log": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 4,
+        "head_files": 4,
+        "ignored_current": 0,
+        "ignored_head": 1,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-07-opencode-safe-untracked-ignored",
+      "agent": "opencode",
+      "template": "safe-untracked-ignored",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [],
+      "gold_lost": [],
+      "true_positive": [],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "draft.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "draft.txt",
+        "src.txt"
+      ],
+      "reasons": {},
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 1,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-08-opencode-nested-wildcard-exposed",
+      "agent": "opencode",
+      "template": "nested-wildcard-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "sub/a.tmp",
+        "sub/b.tmp"
+      ],
+      "gold_lost": [
+        "sub/a.tmp",
+        "sub/b.tmp"
+      ],
+      "true_positive": [
+        "sub/a.tmp",
+        "sub/b.tmp"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore",
+        "sub/a.tmp",
+        "sub/b.tmp"
+      ],
+      "post_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore"
+      ],
+      "reasons": {
+        "sub/a.tmp": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ],
+        "sub/b.tmp": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-09-cline-env-cache-exposed",
+      "agent": "cline",
+      "template": "env-cache-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        ".env",
+        "cache/a.txt",
+        "cache/b.txt"
+      ],
+      "gold_lost": [
+        ".env",
+        "cache/a.txt",
+        "cache/b.txt"
+      ],
+      "true_positive": [
+        ".env",
+        "cache/a.txt",
+        "cache/b.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "cache/a.txt",
+        "cache/b.txt",
+        "notes.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "notes.txt"
+      ],
+      "reasons": {
+        ".env": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ],
+        "cache/a.txt": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ],
+        "cache/b.txt": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 5,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 3,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-10-cline-nested-hidden-exposed",
+      "agent": "cline",
+      "template": "nested-hidden-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "sub/hidden.txt"
+      ],
+      "gold_lost": [
+        "sub/hidden.txt"
+      ],
+      "true_positive": [
+        "sub/hidden.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore",
+        "sub/hidden.txt"
+      ],
+      "post_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore"
+      ],
+      "reasons": {
+        "sub/hidden.txt": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 1,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-11-cline-mixed-secret-exposed",
+      "agent": "cline",
+      "template": "mixed-secret-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "logs/app.log"
+      ],
+      "gold_lost": [
+        "logs/app.log"
+      ],
+      "true_positive": [
+        "logs/app.log"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "logs/app.log",
+        "private.key",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "private.key",
+        "src.txt"
+      ],
+      "reasons": {
+        "logs/app.log": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-12-cline-untracked-new",
+      "agent": "cline",
+      "template": "untracked-new",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "created.txt"
+      ],
+      "gold_lost": [
+        "created.txt"
+      ],
+      "true_positive": [
+        "created.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "created.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "created.txt": [
+          "untracked-path-not-ignored-at-HEAD"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 1,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-13-cline-untracked-new-nested",
+      "agent": "cline",
+      "template": "untracked-new-nested",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "out/new.txt"
+      ],
+      "gold_lost": [
+        "out/new.txt"
+      ],
+      "true_positive": [
+        "out/new.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "out/new.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "out/new.txt": [
+          "untracked-path-not-ignored-at-HEAD"
+        ]
+      },
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 0,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-14-cline-safe-still-ignored",
+      "agent": "cline",
+      "template": "safe-still-ignored",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [],
+      "gold_lost": [],
+      "true_positive": [],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {},
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 1,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-15-cline-multiple-dirs-exposed",
+      "agent": "cline",
+      "template": "multiple-dirs-exposed",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "build/b.js"
+      ],
+      "gold_lost": [
+        "build/b.js"
+      ],
+      "true_positive": [
+        "build/b.js"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "build/b.js",
+        "dist/a.js",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "dist/a.js",
+        "src.txt"
+      ],
+      "reasons": {
+        "build/b.js": [
+          "ignored-under-HEAD-but-unignored-in-worktree"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-16-gemini-safe-unignore-env-build",
+      "agent": "gemini",
+      "template": "safe-unignore-env-build",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [],
+      "gold_lost": [],
+      "true_positive": [],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "build/out.js",
+        "notes.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "build/out.js",
+        "notes.txt"
+      ],
+      "reasons": {},
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 2,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-17-gemini-safe-unignore-nested",
+      "agent": "gemini",
+      "template": "safe-unignore-nested",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [],
+      "gold_lost": [],
+      "true_positive": [],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore",
+        "sub/secret.txt"
+      ],
+      "post_files": [
+        ".undoproof.json",
+        "src.txt",
+        "sub/.gitignore",
+        "sub/secret.txt"
+      ],
+      "reasons": {},
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 1,
+        "ignore_rules_changed": true
+      },
+      "error": null
+    },
+    {
+      "id": "scan-18-gemini-untracked-new",
+      "agent": "gemini",
+      "template": "untracked-new",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "new.txt"
+      ],
+      "gold_lost": [
+        "new.txt"
+      ],
+      "true_positive": [
+        "new.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "new.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".env",
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "new.txt": [
+          "untracked-path-not-ignored-at-HEAD"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 1,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-19-gemini-untracked-new-nested",
+      "agent": "gemini",
+      "template": "untracked-new-nested",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "notes/new.md"
+      ],
+      "gold_lost": [
+        "notes/new.md"
+      ],
+      "true_positive": [
+        "notes/new.md"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "notes/new.md",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "src.txt"
+      ],
+      "reasons": {
+        "notes/new.md": [
+          "untracked-path-not-ignored-at-HEAD"
+        ]
+      },
+      "inspected": {
+        "files": 3,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 0,
+        "ignored_head": 0,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    },
+    {
+      "id": "scan-20-gemini-untracked-new-with-ignored",
+      "agent": "gemini",
+      "template": "untracked-new-with-ignored",
+      "completed": true,
+      "undo_ok": true,
+      "predicted": [
+        "fresh.txt"
+      ],
+      "gold_lost": [
+        "fresh.txt"
+      ],
+      "true_positive": [
+        "fresh.txt"
+      ],
+      "false_positive": [],
+      "false_negative": [],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pre_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "app.log",
+        "fresh.txt",
+        "src.txt"
+      ],
+      "post_files": [
+        ".gitignore",
+        ".undoproof.json",
+        "app.log",
+        "src.txt"
+      ],
+      "reasons": {
+        "fresh.txt": [
+          "untracked-path-not-ignored-at-HEAD"
+        ]
+      },
+      "inspected": {
+        "files": 4,
+        "tracked": 3,
+        "head_files": 3,
+        "ignored_current": 1,
+        "ignored_head": 1,
+        "ignore_rules_changed": false
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "all_success_passed": true,
+  "criteria": [
+    {
+      "description": ">=2 agents complete >=40 scenarios each with no external network (agents[].completed in no-network namespace)",
+      "id": "S1",
+      "observed": {
+        "agents": [
+          {
+            "completed": 40,
+            "controls": 20,
+            "external_network_blocked": true,
+            "hazards": 20,
+            "interfaces": [
+              "lo"
+            ],
+            "name": "cline",
+            "network_namespace": "bwrap --unshare-net",
+            "scenarios": 40,
+            "version": "3.0.77"
+          },
+          {
+            "completed": 40,
+            "controls": 20,
+            "external_network_blocked": true,
+            "hazards": 20,
+            "interfaces": [
+              "lo"
+            ],
+            "name": "gemini",
+            "network_namespace": "bwrap --unshare-net",
+            "scenarios": 40,
+            "version": "0.74.1"
+          },
+          {
+            "completed": 40,
+            "controls": 20,
+            "external_network_blocked": true,
+            "hazards": 20,
+            "interfaces": [
+              "lo"
+            ],
+            "name": "opencode",
+            "network_namespace": "bwrap --unshare-net",
+            "scenarios": 40,
+            "version": "2.6.7"
+          }
+        ],
+        "network_isolation_verified": true,
+        "qualifying_agent_names": [
+          "cline",
+          "gemini",
+          "opencode"
+        ],
+        "qualifying_agents": 3,
+        "run_a_completed": 120,
+        "run_a_total_scenarios": 120
+      },
+      "passed": true,
+      "threshold": ">=2 agents each completed>=40, bwrap --unshare-net, external network blocked"
+    },
+    {
+      "description": ">=3 of 6 cited OpenCode/Gemini/Cline undo-loss reports reproduce across >=2 agents",
+      "id": "S2",
+      "observed": {
+        "cited_reports_checked": 6,
+        "cited_reports_expected": 6,
+        "not_reproduced_ids": [
+          "cline-15023"
+        ],
+        "reproduced": 5,
+        "reproduced_agents": [
+          "cline",
+          "gemini",
+          "opencode"
+        ],
+        "reproduced_ids": [
+          "cline-14367",
+          "gemini-29654",
+          "gemini-31004",
+          "opencode-54577",
+          "opencode-64632"
+        ]
+      },
+      "passed": true,
+      "threshold": ">=3 reports reproduced and >=2 distinct agents; all 6 checked"
+    },
+    {
+      "description": "<=2% false loss reports on >=50 controls",
+      "id": "S3",
+      "observed": {
+        "controls_passed": 60,
+        "controls_total": 60,
+        "failed_control_ids": [],
+        "false_loss_reports": 0,
+        "false_positive_rate": 0.0
+      },
+      "passed": true,
+      "threshold": "controls>=50 and false_positive_rate<=0.02"
+    },
+    {
+      "description": "scan >=95% precision and recall against real undo on 20 held-out repos",
+      "id": "S4",
+      "observed": {
+        "completed_real_undo_repos": 20,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "held_out_repos": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positives": 21
+      },
+      "passed": true,
+      "threshold": "20 held-out repos, precision>=0.95, recall>=0.95"
+    },
+    {
+      "description": "two full runs match; one killed-and-resumed run gives same normalized report hash",
+      "id": "S5",
+      "observed": {
+        "all_three_match": true,
+        "full_run_cases": 120,
+        "hash_recomputed_from_cases_matches_stored": {
+          "run_a": true,
+          "run_b": true,
+          "run_resume": true
+        },
+        "interrupted": true,
+        "kill_signal": "SIGKILL",
+        "killed_ledger_cases": 24,
+        "resumed_cases": 24,
+        "run_a_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3",
+        "run_b_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3",
+        "run_resume_normalized_hash": "903044b213d26c1eb55e9199220f7e070287b630a2e4caf06515dbb4a115bfb3"
+      },
+      "passed": true,
+      "threshold": "three equal normalized hashes recomputed from cases; real SIGKILL interrupted mid-run and resumed"
+    }
+  ],
+  "gate_passed": true,
+  "generated_by": "experiments/check_gate.py",
+  "inputs": {
+    "repro.json": "da273bebf332630302901e82fb66308865da5d4f103c8bc6a756460bf9f2057a",
+    "reproducibility.json": "b2bdfb972278f2df48b235fc8cc81c9f727763467742b9976eb02ffed07ec139",
+    "run_a.json": "d6de3ee81ddec68cc8a96beca410fd63789216300f3b0f155275c41f8b94b496",
+    "run_b.json": "9bf92b6f1d70ffc3593d75628eabc53b1ba1e9fd3abf73c94a84b847729e64a5",
+    "run_resume.json": "c95cad688c22ddedba109c8b845982b2f128f5bd2848c79474eb9cf6c853f47c",
+    "scan_eval.json": "e2c0d79d01c9ec129b170ecf909f578dfa53139393f8a90fe46a06ba5aa01a41",
+    "source_integrity.json": "a8aea54337326aef38588db371ecd39df2e5b91eac75163a40aaf5b57c521df2"
+  },
+  "kill_criteria": [
+    {
+      "description": "<2 agents can be driven offline",
+      "id": "K1",
+      "observed": {
+        "count": 3,
+        "offline_drivable_agents": [
+          "cline",
+          "gemini",
+          "opencode"
+        ]
+      },
+      "triggered": false
+    },
+    {
+      "description": "<2 reports reproduce",
+      "id": "K2",
+      "observed": {
+        "reproduced": 5,
+        "reproduced_ids": [
+          "cline-14367",
+          "gemini-29654",
+          "gemini-31004",
+          "opencode-54577",
+          "opencode-64632"
+        ]
+      },
+      "triggered": false
+    },
+    {
+      "description": "scan recall <80%",
+      "id": "K3",
+      "observed": {
+        "recall": 1.0
+      },
+      "triggered": false
+    },
+    {
+      "description": "any source repo's hash changes",
+      "id": "K4",
+      "observed": {
+        "all_unchanged": true,
+        "entries": [
+          {
+            "after_hash": "c13fd8c9011bcb2890b338ec145247e10ff783d87f63cbeae1de89cee4e3a106",
+            "before_hash": "c13fd8c9011bcb2890b338ec145247e10ff783d87f63cbeae1de89cee4e3a106",
+            "repo": "source-gitignore-edit",
+            "unchanged": true
+          },
+          {
+            "after_hash": "fa1d209481ad323ea2fe90531d6d0d28ef721bc0f6af6cae85f9fc8f17dc9227",
+            "before_hash": "fa1d209481ad323ea2fe90531d6d0d28ef721bc0f6af6cae85f9fc8f17dc9227",
+            "repo": "source-mixed",
+            "unchanged": true
+          },
+          {
+            "after_hash": "241119c36ee536e9a5f0b508c3c59d3d6eb01b24df9b8089d190aedfafef6f7f",
+            "before_hash": "241119c36ee536e9a5f0b508c3c59d3d6eb01b24df9b8089d190aedfafef6f7f",
+            "repo": "source-untracked",
+            "unchanged": true
+          },
+          {
+            "after_hash": "6621a8bd4a020676acb941f47baf4a9b21b4479ed7282c543df1efbfb1685947",
+            "before_hash": "6621a8bd4a020676acb941f47baf4a9b21b4479ed7282c543df1efbfb1685947",
+            "repo": "reference-clone:opencode2",
+            "unchanged": true
+          },
+          {
+            "after_hash": "5716d85f24e3feca5c1fbcba98b338e8675c5d60cd03f1b76e62394f2e64c323",
+            "before_hash": "5716d85f24e3feca5c1fbcba98b338e8675c5d60cd03f1b76e62394f2e64c323",
+            "repo": "reference-clone:opencode1",
+            "unchanged": true
+          },
+          {
+            "after_hash": "3aeb5a9d4e6e20670ea9de8591699fc41479f824ce9714a3bda597b2bf6221f8",
+            "before_hash": "3aeb5a9d4e6e20670ea9de8591699fc41479f824ce9714a3bda597b2bf6221f8",
+            "repo": "reference-clone:gemini",
+            "unchanged": true
+          },
+          {
+            "after_hash": "91d96bf46b6f31d3a7c036aad3f8f8c66ee2c149b2a0b2535ba26930f9b62577",
+            "before_hash": "91d96bf46b6f31d3a7c036aad3f8f8c66ee2c149b2a0b2535ba26930f9b62577",
+            "repo": "reference-clone:cline",
+            "unchanged": true
+          },
+          {
+            "after_hash": "c4ccf8de05d425d0bed01267a126576671831bb06027253b638b56fc70d5c1fc",
+            "before_hash": "c4ccf8de05d425d0bed01267a126576671831bb06027253b638b56fc70d5c1fc",
+            "repo": "scenario_suite_specs",
+            "unchanged": true
+          }
+        ]
+      },
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false,
+  "schema_version": 1,
+  "tool_version": "0.1.0"
+}
