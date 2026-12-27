@@ -23,7 +23,7 @@ package = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q --basetemp=.runtime/pytest-tmp"
+addopts = "-q"
 markers = ["live: real-tool tests requiring pinned agent CLIs"]
 
 [tool.ruff]
